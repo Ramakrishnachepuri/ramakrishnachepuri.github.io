@@ -1,0 +1,34 @@
+{
+  "profile": "ramakrishna.chepuri1672",
+  "fetchedAt": "2026-12-06",
+  "workbooks": [
+    {
+      "workbook": "StrategicBusinessPortfolioAnalysis-Superstore",
+      "title": "Strategic Business Portfolio Analysis - Superstore",
+      "defaultView": "StrategicBusinessPortfolioAnalysis-Superstore/sheets/BCGMATRIX",
+      "views": 80,
+      "favorites": 0
+    },
+    {
+      "workbook": "Covid-19inIndiaDashboardAnalysis_17142593161950",
+      "title": "Covid-19 in India Dashboard Analysis",
+      "defaultView": "Covid-19inIndiaDashboardAnalysis_17142593161950/sheets/Dashboard1",
+      "views": 135,
+      "favorites": 0
+    },
+    {
+      "workbook": "EcommerceSalesDashboard-RamakrishnaChepuri",
+      "title": "Ecommerce Sales Dashboard - RamakrishnaChepuri",
+      "defaultView": "EcommerceSalesDashboard-RamakrishnaChepuri/sheets/Dashboard1",
+      "views": 139,
+      "favorites": 0
+    },
+    {
+      "workbook": "Book1_17141825808670",
+      "title": "HR ANALYTICS - Dashboard",
+      "defaultView": "Book1_17141825808670/sheets/HRANALYTICS",
+      "views": 151,
+      "favorites": 0
+    }
+  ]
+}

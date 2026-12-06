@@ -1,0 +1,106 @@
+{
+  "user": "Ramakrishnachepuri",
+  "fetchedAt": "2026-12-06",
+  "repos": {
+    "sales-incentive-compensation-analytics": {
+      "name": "sales-incentive-compensation-analytics",
+      "url": "https://github.com/Ramakrishnachepuri/sales-incentive-compensation-analytics",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T14:41:12Z",
+      "topics": []
+    },
+    "churnguard-ai": {
+      "name": "churnguard-ai",
+      "url": "https://github.com/Ramakrishnachepuri/churnguard-ai",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T01:37:53Z",
+      "topics": []
+    },
+    "modern-data-stack-airflow-dbt": {
+      "name": "modern-data-stack-airflow-dbt",
+      "url": "https://github.com/Ramakrishnachepuri/modern-data-stack-airflow-dbt",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T01:10:02Z",
+      "topics": []
+    },
+    "realtime-ecommerce-streaming-pipeline": {
+      "name": "realtime-ecommerce-streaming-pipeline",
+      "url": "https://github.com/Ramakrishnachepuri/realtime-ecommerce-streaming-pipeline",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T01:10:00Z",
+      "topics": []
+    },
+    "rag-document-qa": {
+      "name": "rag-document-qa",
+      "url": "https://github.com/Ramakrishnachepuri/rag-document-qa",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T01:09:58Z",
+      "topics": []
+    },
+    "llm-text-to-sql-agent": {
+      "name": "llm-text-to-sql-agent",
+      "url": "https://github.com/Ramakrishnachepuri/llm-text-to-sql-agent",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-06T01:09:46Z",
+      "topics": []
+    },
+    "Tableau_Projects": {
+      "name": "Tableau_Projects",
+      "url": "https://github.com/Ramakrishnachepuri/Tableau_Projects",
+      "description": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-05-06T19:50:23Z",
+      "topics": []
+    },
+    "DataScience_Project": {
+      "name": "DataScience_Project",
+      "url": "https://github.com/Ramakrishnachepuri/DataScience_Project",
+      "description": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-05-05T14:13:04Z",
+      "topics": []
+    },
+    "sql-data-analytics-project": {
+      "name": "sql-data-analytics-project",
+      "url": "https://github.com/Ramakrishnachepuri/sql-data-analytics-project",
+      "description": "",
+      "language": "TSQL",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-05-04T05:02:11Z",
+      "topics": []
+    },
+    "SQL-Data-Warehouse-Project": {
+      "name": "SQL-Data-Warehouse-Project",
+      "url": "https://github.com/Ramakrishnachepuri/SQL-Data-Warehouse-Project",
+      "description": "Building a modern datawarehouse with SQL server Including ETL processes, Data Modeling and Analytics",
+      "language": "TSQL",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2025-04-24T18:13:47Z",
+      "topics": []
+    }
+  }
+}
