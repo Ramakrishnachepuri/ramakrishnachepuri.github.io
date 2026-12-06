@@ -1,4 +1,4 @@
-/** The ten target roles. Projects reference these ids in `roles`. */
+/** Roles a visitor can filter by. Projects reference these ids in `roles`. */
 export const roles = [
   { id: "data-analyst", label: "Data Analyst" },
   { id: "senior-data-analyst", label: "Senior Data Analyst" },
@@ -16,36 +16,36 @@ export type RoleId = (typeof roles)[number]["id"];
 
 export const categories = [
   {
+    id: "ai",
+    label: "Artificial Intelligence",
+    title: "Artificial Intelligence",
+    kicker: "Agents, LLMs and machine learning",
+    intro:
+      "AI agents, LLM applications, Text-to-SQL, RAG, machine learning and predictive analytics. Each project is built on clean, well structured data, has guardrails, and says clearly what it was tested on.",
+  },
+  {
     id: "analytics",
     label: "Analytics",
     title: "Analytics",
-    kicker: "Business intelligence",
+    kicker: "BI and reporting",
     intro:
-      "Dashboards, SQL analysis and commercial analytics that turn data into decisions an executive can act on — KPI reporting, customer and HR analytics, healthcare data and portfolio strategy.",
+      "Tableau dashboards, SQL analysis, BI and business reporting, including healthcare and sales analytics. In each one I try to give a clear answer to the question the business is asking.",
   },
   {
     id: "data-engineering",
     label: "Data Engineering",
     title: "Data Engineering",
-    kicker: "Pipelines & platforms",
+    kicker: "Pipelines and platforms",
     intro:
-      "Batch and streaming pipelines, medallion warehouses, dbt models and orchestration — built with idempotency, testing and data quality as first-class concerns.",
-  },
-  {
-    id: "ai",
-    label: "Artificial Intelligence",
-    title: "Artificial Intelligence",
-    kicker: "Applied AI & ML",
-    intro:
-      "LLM agents, retrieval-augmented generation and machine learning wired into real data stacks — with guardrails, evaluation and honest numbers.",
+      "Data pipelines, warehousing, ETL, data modelling and streaming. I build pipelines that can be rerun safely and are tested at each step, so people can trust the numbers they produce.",
   },
   {
     id: "product",
     label: "Product Management",
     title: "Product Management",
-    kicker: "Concept case studies",
+    kicker: "Proposed concepts",
     intro:
-      "Product thinking applied to my own builds: problem discovery, personas, PRDs, roadmaps and success metrics. These are clearly labelled concept case studies — not professional product-management roles.",
+      "Product ideas I wrote around my own AI and analytics prototypes. Each one covers the problem, the users, the requirements, a roadmap and how success would be measured. These are proposed concepts. They are not shipped products, and I did not do them in a product manager role.",
   },
 ] as const;
 

@@ -61,8 +61,8 @@ export default function WorkExplorer({ projects, showTabs = false, fixedCategory
                 role="tab"
                 aria-selected={selected}
                 onClick={() => update({ category: c.id })}
-                className={`-mb-px border-b-2 pb-4 text-[15px] transition-colors md:text-[17px] ${
-                  selected ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
+                className={`-mb-px border-b-2 pb-3 text-[14px] transition-colors md:text-[15px] ${
+                  selected ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-accent"
                 }`}
               >
                 {c.label}
@@ -72,11 +72,11 @@ export default function WorkExplorer({ projects, showTabs = false, fixedCategory
         </div>
       ) : null}
 
-      <div className={showTabs ? "mt-8" : ""}>
-        <p className="mono-label text-muted" id="role-filter-label">
+      <div className={showTabs ? "mt-6" : ""}>
+        <p className="eyebrow text-muted" id="role-filter-label">
           Filter by role
         </p>
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-labelledby="role-filter-label">
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-labelledby="role-filter-label">
           {[{ id: "all" as const, label: "All roles" }, ...roles].map((r) => {
             const on = role === r.id;
             return (
@@ -85,8 +85,8 @@ export default function WorkExplorer({ projects, showTabs = false, fixedCategory
                 type="button"
                 aria-pressed={on}
                 onClick={() => update({ role: r.id })}
-                className={`rounded-full border px-3.5 py-1.5 text-[13.5px] transition-all duration-300 ${
-                  on ? "border-ink bg-ink text-paper" : "border-line bg-white text-ink/80 hover:border-ink/40"
+                className={`rounded-full border px-3 py-1 text-[13px] transition-all duration-300 ${
+                  on ? "border-accent bg-accent text-white" : "border-line bg-white text-ink/80 hover:border-accent/50 hover:text-accent"
                 }`}
               >
                 {r.label}
@@ -96,7 +96,7 @@ export default function WorkExplorer({ projects, showTabs = false, fixedCategory
         </div>
       </div>
 
-      <p className="mt-6 font-mono text-[12px] text-muted" aria-live="polite">
+      <p className="mt-4 tabular-nums text-[13px] text-muted" aria-live="polite">
         {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         {roleLabel ? ` relevant to ${roleLabel}` : ""}
         {category !== "all" && !fixedCategory ? ` in ${categories.find((c) => c.id === category)?.label}` : ""}
@@ -104,18 +104,18 @@ export default function WorkExplorer({ projects, showTabs = false, fixedCategory
 
       <h2 className="sr-only">Projects</h2>
       {filtered.length ? (
-        <div className={`mt-10 grid gap-x-10 gap-y-16 ${compact ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
+        <div className={`mt-8 grid gap-x-8 gap-y-12 ${compact ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
           {filtered.map((p) => (
             <ProjectCard key={p.slug} project={p} size={compact ? "sm" : "md"} />
           ))}
         </div>
       ) : (
-        <p className="mt-10 text-muted">No projects in this view yet — try another role.</p>
+        <p className="mt-10 text-muted">No project here matches this role. Please choose another role.</p>
       )}
 
       {showTabs && category !== "all" ? (
-        <p className="mt-14">
-          <Link href={`/work/${category}/`} className="link-underline font-mono text-[13px]">
+        <p className="mt-10">
+          <Link href={`/work/${category}/`} className="link-underline tabular-nums text-[13px]">
             Open the {categories.find((c) => c.id === category)?.label} page →
           </Link>
         </p>

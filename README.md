@@ -38,28 +38,26 @@ Everything you will want to edit is plain TypeScript data in `content/` — no c
 | File | What it controls |
 |---|---|
 | `content/site.ts` | Name, contact email (`CONTACT_EMAIL` — the only place it is set), social links, hero text, nav, education, the "Open to new opportunities" toggle |
-| `content/experience.ts` | The Experience timeline (companies, roles, dates, focus areas, stack, highlights) |
+| `content/experience.ts` | The Experience timeline (companies, role label, dates, industry, focus areas, description) |
 | `content/projects.ts` | Every project and case study (cards, filters, case-study pages, architecture diagrams) |
 | `content/roles.ts` | The 10 target roles used by the role filter, and the 4 work categories |
-| `content/skills.ts` | Technical expertise groups |
-| `content/story.ts` | The My Story chapters |
-| `content/playground.ts` | Playground notes, the payout curve used by the interactive demo, "on the bench" list |
+| `content/story.ts` | My Story title, intro, the five step journey strip and How I work |
+| `content/playground.ts` | Playground notes, the payout curve used by the interactive demo |
 | `data/github-repos.json` | Auto-generated GitHub metadata (do not edit by hand) |
 | `data/tableau-workbooks.json` | Auto-generated Tableau Public metadata (do not edit by hand) |
 
 ### Edit your experience
 
-Open `content/experience.ts`. Each entry has `role` and `dates` set to a placeholder
-(`"Role — to be added"`, `"Dates — to be added"`). Replace them with your real title and dates,
-optionally add a `location`, and add verified one-sentence outcomes to `highlights`
-(the "Detailed case study coming soon" line disappears automatically once `highlights` has items).
+Open `content/experience.ts`. Each entry has the company, the portfolio role label, dates, industry,
+focus areas and a short first person description. Mention tools naturally inside the description;
+there are no separate tech badges.
 Reorder the array so the most recent role is first.
 
 ### Add a project
 
 1. Copy an existing entry in `content/projects.ts` and give it a unique `slug` (this becomes `/work/<slug>/`).
 2. Set `category` (`analytics` · `data-engineering` · `ai` · `product`), `status`
-   (`Completed` · `In development` · `Concept`) and the `roles` it is relevant to (ids from `content/roles.ts`).
+   (`Completed` · `Ongoing experiment` · `Proposed concept`) and the `roles` it is relevant to (ids from `content/roles.ts`).
 3. If it has a public repo, set `repo: "<repo-name>"` — stars, language and last-updated are filled in by the
    build-time GitHub sync. Its README description is never shown verbatim; your own `overview` / `tagline` are the manual override.
 4. If it is a Tableau Public dashboard, set `tableau: { workbook, sheet }` (from the dashboard URL

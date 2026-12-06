@@ -137,7 +137,7 @@ export default function DataToDecision() {
             <text
               x="26"
               y={s.y}
-              fontFamily="var(--font-mono-jb), ui-monospace, monospace"
+              fontFamily="var(--font-inter), ui-sans-serif, sans-serif"
               fontSize="9.5"
               letterSpacing="1.6"
               fill={active === i ? ACCENT : INK}
@@ -184,7 +184,7 @@ export default function DataToDecision() {
             />
           ))}
           <rect x="226" y="192" width="92" height="24" rx="12" fill="#fff" stroke={INK} strokeOpacity="0.8" />
-          <text x="272" y="207.5" textAnchor="middle" fontFamily="var(--font-mono-jb), ui-monospace, monospace" fontSize="8.5" letterSpacing="1.2" fill={INK}>
+          <text x="272" y="207.5" textAnchor="middle" fontFamily="var(--font-inter), ui-sans-serif, sans-serif" fontSize="8.5" letterSpacing="1.2" fill={INK}>
             TRANSFORM
           </text>
         </g>
@@ -262,19 +262,19 @@ export default function DataToDecision() {
         <g className="rc-layer" style={{ ...layerStyle(stages[3].depth), opacity: dim(3), transition: "opacity .4s, transform .6s" }} onMouseEnter={() => setActive(3)}>
           <g className="rc-card">
             <rect x="136" y="466" width="272" height="56" rx="12" fill="#fff" stroke={INK} strokeOpacity="0.1" filter="url(#rc-shadow)" />
-            <text x="154" y="486" fontFamily="var(--font-mono-jb), ui-monospace, monospace" fontSize="8" letterSpacing="1.4" fill={ACCENT}>
+            <text x="154" y="486" fontFamily="var(--font-inter), ui-sans-serif, sans-serif" fontSize="8" letterSpacing="1.4" fill={ACCENT}>
               DECISION
             </text>
             <rect x="154" y="494" width="132" height="5" rx="2.5" fill={INK} fillOpacity="0.75" />
             <rect x="154" y="505" width="88" height="5" rx="2.5" fill={INK} fillOpacity="0.18" />
             <rect x="318" y="482" width="72" height="24" rx="12" fill={INK} />
-            <text x="354" y="497.5" textAnchor="middle" fontFamily="var(--font-mono-jb), ui-monospace, monospace" fontSize="8.5" letterSpacing="1" fill="#FAFAFA">
+            <text x="354" y="497.5" textAnchor="middle" fontFamily="var(--font-inter), ui-sans-serif, sans-serif" fontSize="8.5" letterSpacing="1" fill="#FAFAFA">
               ACT →
             </text>
           </g>
         </g>
       </svg>
-      <p aria-hidden className="pointer-events-none absolute right-4 top-3 font-mono text-[10.5px] tracking-wide text-muted">
+      <p aria-hidden className="pointer-events-none absolute right-4 top-3 tabular-nums text-[13px] tracking-wide text-muted">
         {caption}
       </p>
     </div>

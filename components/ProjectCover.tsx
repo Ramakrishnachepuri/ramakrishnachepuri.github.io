@@ -4,7 +4,7 @@ import type { Diagram, Metric } from "@/content/projects";
  * Typographic cover for projects without a real screenshot:
  * the headline result (from the repo) above a miniature of the real architecture.
  */
-export default function ProjectCover({ diagram, label, metric, concept, small = false, stack = [] }: { diagram?: Diagram; label: string; metric?: Metric; concept?: boolean; small?: boolean; stack?: string[] }) {
+export default function ProjectCover({ diagram, label, metric, concept, small = false }: { diagram?: Diagram; label: string; metric?: Metric; concept?: boolean; small?: boolean }) {
   const lanes = diagram?.lanes ?? [];
   return (
     <div
@@ -16,21 +16,21 @@ export default function ProjectCover({ diagram, label, metric, concept, small = 
       }}
     >
       <div className="flex items-start justify-between gap-4">
-        <p className="mono-label text-muted">{label}</p>
-        {concept ? <p className="mono-label text-accent">Concept</p> : null}
+        <p className="eyebrow text-muted">{label}</p>
+        {concept ? <p className="eyebrow text-accent">Proposed concept</p> : null}
       </div>
 
       {metric ? (
         <div>
-          <p className={`display text-ink ${small ? "text-[34px]" : "text-[40px] sm:text-[48px]"}`}>{metric.value}</p>
-          <p className="mt-1 max-w-[80%] text-[13.5px] text-muted">{metric.label}</p>
+          <p className={`display text-ink ${small ? "text-[24px]" : "text-[26px] sm:text-[30px]"}`}>{metric.value}</p>
+          <p className="mt-1 max-w-[80%] text-[13px] text-muted">{metric.label}</p>
         </div>
       ) : (
         <div>
-          <p className={`display text-ink ${small ? "text-[26px]" : "text-[30px] sm:text-[36px]"}`}>
-            {concept ? "PRD · Personas · Roadmap" : stack.slice(0, 2).join(" · ")}
+          <p className={`display text-ink ${small ? "text-[18px]" : "text-[20px] sm:text-[22px]"}`}>
+            {concept ? "Users · Requirements · Roadmap" : lanes.map((l) => l.title).slice(0, 3).join(" → ")}
           </p>
-          <p className="mt-1 max-w-[80%] text-[13.5px] text-muted">{concept ? "Problem → requirements → success metrics" : stack.slice(2, 5).join(" · ")}</p>
+          <p className="mt-1 max-w-[80%] text-[13px] text-muted">{concept ? "From the problem to how success is measured" : lanes.map((l) => l.title).slice(3).join(" → ")}</p>
         </div>
       )}
 
@@ -42,8 +42,8 @@ export default function ProjectCover({ diagram, label, metric, concept, small = 
                 <p
                   className={
                     small
-                      ? `truncate rounded-md border bg-white px-1 py-1.5 text-center font-mono text-[8.5px] uppercase tracking-wider ${l.nodes.some((n) => n.accent) ? "border-accent/50 text-accent" : "border-ink/12 text-ink/70"}`
-                      : "truncate font-mono text-[8.5px] uppercase tracking-wider text-muted"
+                      ? `truncate rounded-md border bg-white px-1 py-1.5 text-center tabular-nums text-[8.5px] uppercase tracking-wider ${l.nodes.some((n) => n.accent) ? "border-accent/50 text-accent" : "border-ink/12 text-ink/70"}`
+                      : "truncate tabular-nums text-[8.5px] uppercase tracking-wider text-muted"
                   }
                 >
                   {l.title}

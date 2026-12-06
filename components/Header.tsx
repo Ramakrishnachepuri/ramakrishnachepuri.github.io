@@ -54,14 +54,14 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
         Skip to content
       </a>
-      <div className="container-x flex items-center justify-between pt-8 md:pt-10">
-        <Link href="/" aria-label="Ramakrishna Chepuri — home" className="text-ink transition-colors hover:text-accent">
-          <Monogram className="h-9 w-auto md:h-10" />
+      <div className="container-x flex items-center justify-between pt-6 md:pt-8">
+        <Link href="/" aria-label="Ramakrishna Chepuri, home" className="text-ink transition-colors hover:text-accent">
+          <Monogram className="h-8 w-auto md:h-9" />
         </Link>
-        <p className="mono-label hidden text-muted md:block">{site.masthead}</p>
+        <p className="eyebrow hidden text-muted md:block">{site.tagline}</p>
         <button
           type="button"
-          className="mono-label -mr-2 p-2 text-ink md:hidden"
+          className="eyebrow -mr-2 p-2 text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -70,11 +70,11 @@ export default function Header() {
         </button>
       </div>
 
-      <div className="container-x mt-10 hidden grid-cols-12 items-end gap-x-10 md:mt-14 md:grid">
+      <div className="container-x mt-6 hidden grid-cols-12 items-end gap-x-10 md:mt-8 md:grid">
         <div className="col-span-4">
-          {label ? <p className="mono-label text-accent">{label}</p> : null}
+          {label ? <p className="eyebrow text-accent">{label}</p> : null}
         </div>
-        <nav aria-label="Primary" className="col-span-8 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-[13px] lg:gap-x-6">
+        <nav aria-label="Primary" className="col-span-8 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-[14px] lg:gap-x-6">
           {nav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -82,7 +82,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`link-underline ${active ? "text-ink" : "text-ink/75 hover:text-ink"}`}
+                className={`link-underline ${active ? "font-medium text-accent" : "text-ink/80 hover:text-accent"}`}
               >
                 {item.label}
               </Link>
@@ -90,7 +90,7 @@ export default function Header() {
           })}
           <span aria-hidden className="h-4 w-px bg-line" />
           {external.map((e) => (
-            <a key={e.label} href={e.href} target="_blank" rel="noopener noreferrer" className="link-underline text-muted hover:text-ink">
+            <a key={e.label} href={e.href} target="_blank" rel="noopener noreferrer" className="link-underline text-muted hover:text-accent">
               {e.label} <span aria-hidden>↗</span>
             </a>
           ))}
@@ -98,8 +98,8 @@ export default function Header() {
       </div>
 
       {label ? (
-        <div className="container-x mt-10 md:hidden">
-          <p className="mono-label text-accent">{label}</p>
+        <div className="container-x mt-6 md:hidden">
+          <p className="eyebrow text-accent">{label}</p>
         </div>
       ) : null}
 
@@ -108,26 +108,26 @@ export default function Header() {
         hidden={!open}
         className="fixed inset-0 top-0 z-50 bg-paper md:hidden"
       >
-        <div className="container-x flex items-center justify-between pt-8">
+        <div className="container-x flex items-center justify-between pt-6">
           <Link href="/" aria-label="Home" className="text-ink">
-            <Monogram className="h-9 w-auto" />
+            <Monogram className="h-8 w-auto" />
           </Link>
-          <button type="button" className="mono-label -mr-2 p-2" onClick={() => setOpen(false)}>
+          <button type="button" className="eyebrow -mr-2 p-2" onClick={() => setOpen(false)}>
             Close
           </button>
         </div>
-        <nav aria-label="Mobile" className="container-x mt-14 flex flex-col gap-5">
+        <nav aria-label="Mobile" className="container-x mt-10 flex flex-col gap-4">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              className="display text-4xl text-ink aria-[current=page]:text-accent"
+              className="display text-[22px] text-ink aria-[current=page]:text-accent"
             >
               {item.label}
             </Link>
           ))}
-          <div className="mt-8 flex flex-wrap gap-5 font-mono text-sm text-muted">
+          <div className="mt-8 flex flex-wrap gap-5 text-[14px] text-muted">
             {external.map((e) => (
               <a key={e.label} href={e.href} target="_blank" rel="noopener noreferrer">
                 {e.label} ↗

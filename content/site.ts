@@ -1,6 +1,6 @@
 /**
  * Global site configuration.
- * Change contact details, links and hero copy here — every page reads from this file.
+ * Contact details, links and hero copy live here, and every page reads from this file.
  */
 
 /** The one place the contact email lives. Change it here and it updates everywhere. */
@@ -11,11 +11,12 @@ export const site = {
   shortName: "RC",
   url: "https://ramakrishnachepuri.github.io",
   location: "Dallas, Texas",
-  tagline: "Data · Engineering · Intelligence",
-  /** Small mono line shown top-right of the header (like an editorial masthead). */
-  masthead: "Data & AI, end to end",
+  role: "Data & AI Consultant",
+  tagline: "Analytics · Data Engineering · AI · Product",
+  /** Small mono line shown top right of the header. */
+  masthead: "Data & AI Consultant",
   description:
-    "Ramakrishna Chepuri — Data & AI professional in Dallas, Texas, working across data engineering, analytics, artificial intelligence and business strategy.",
+    "Ramakrishna Chepuri is a Data & AI Consultant in Dallas, Texas, working across analytics, data engineering, artificial intelligence and product management.",
   /** Set to false to hide the "Open to new opportunities" indicator. */
   openToWork: true,
   email: CONTACT_EMAIL,
@@ -27,16 +28,14 @@ export const site = {
   githubUser: "Ramakrishnachepuri",
 } as const;
 
+/** The four areas the work spans, in the order they are shown. */
+export const areas = ["Analytics", "Data Engineering", "Artificial Intelligence", "Product Management"] as const;
+
 export const hero = {
-  label: "DATA · ENGINEERING · INTELLIGENCE",
-  headline: ["I turn complex data into clarity.", "And intelligence into impact."],
-  intro: [
-    "I'm Ramakrishna Chepuri, a Data & AI professional working at the intersection of data engineering, analytics, artificial intelligence and business strategy.",
-    "My journey spans biotechnology, business development, enterprise analytics and modern data platforms. I enjoy solving complex business problems, building scalable systems and transforming raw information into meaningful decisions.",
-  ],
-  /** Large burgundy display phrase at the foot of the hero's left column. Edit freely. */
-  signature: "Data to decisions.",
-  signatureCaption: "From raw information to meaningful decisions.",
+  label: "Data & AI Consultant",
+  headline: "Connecting data, intelligence and business.",
+  intro:
+    "I'm Ramakrishna Chepuri, a Data & AI professional with experience across insurance, life sciences, biotechnology and enterprise technology. My work focuses on building reliable data solutions, uncovering meaningful insights and exploring how artificial intelligence can solve business problems.",
   caption: "Ramakrishna Chepuri · Dallas, Texas",
 } as const;
 
@@ -48,8 +47,8 @@ export const nav = [
   { href: "/story/", label: "My Story" },
 ] as const;
 
-/** Education. Leave `school` empty to hide it (the Bachelor's institution was not provided). */
+/** Education, newest first. */
 export const education: { degree: string; school: string }[] = [
   { degree: "Master's in Business Analytics", school: "The University of Texas at Dallas" },
-  { degree: "Bachelor's in Biotechnology", school: "" },
+  { degree: "Bachelor's in Biotechnology", school: "Dr. M.G.R. Educational and Research Institute, Chennai" },
 ];

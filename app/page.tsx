@@ -5,16 +5,17 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectCard, { toCard } from "@/components/ProjectCard";
 import WorkExplorer from "@/components/WorkExplorer";
-import SkillsGrid from "@/components/SkillsGrid";
 import Contact from "@/components/Contact";
-import { CONTACT_EMAIL, education, hero, site } from "@/content/site";
+import { education, hero, site } from "@/content/site";
 import { experience, industries } from "@/content/experience";
+import { categories } from "@/content/roles";
 import { featuredProjects, projects } from "@/content/projects";
 import { totalTableauViews } from "@/lib/data";
 
 export default function Home() {
   const featured = featuredProjects();
   const tableau = projects.filter((p) => p.tableau);
+  const concepts = projects.filter((p) => p.status === "Proposed concept");
   const strongest = ["llm-text-to-sql-agent", "churnguard-ai", "modern-data-stack-airflow-dbt", "salescomp360"]
     .map((s) => projects.find((p) => p.slug === s)!)
     .filter(Boolean);
@@ -22,19 +23,14 @@ export default function Home() {
   return (
     <>
       {/* ───────── HERO ───────── */}
-      <section aria-labelledby="hero-title" className="container-x pt-8 md:pt-12">
-        <div className="grid gap-14 md:grid-cols-12 md:gap-10">
+      <section aria-labelledby="hero-title" className="container-x pt-6 md:pt-10">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
           <div className="flex flex-col md:col-span-7">
-            <h1 id="hero-title" className="display text-[40px] font-normal text-ink [text-wrap:balance] sm:text-[50px] lg:text-[60px]">
-              <span className="block">{hero.headline[0]}</span>
-              <span className="block">{hero.headline[1]}</span>
+            <h1 id="hero-title" className="display text-[30px] text-ink [text-wrap:balance] sm:text-[34px] lg:text-[36px]">
+              {hero.headline}
             </h1>
-            <div className="mt-9 max-w-[600px] space-y-5 text-[17px] leading-[1.75] text-muted">
-              {hero.intro.map((p) => (
-                <p key={p.slice(0, 20)}>{p}</p>
-              ))}
-            </div>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="mt-5 max-w-[580px] text-[15px] leading-[1.6] text-muted md:text-[16px]">{hero.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/work/" className="btn-primary">
                 Explore My Work <span aria-hidden>→</span>
               </Link>
@@ -42,9 +38,17 @@ export default function Home() {
                 Get in Touch
               </a>
             </div>
-            <div className="mt-16 md:mt-auto md:pt-16">
-              <p className="display text-[52px] text-accent sm:text-[64px] lg:whitespace-nowrap lg:text-[80px]">{hero.signature}</p>
-              <p className="mt-2 text-[14px] text-muted">{hero.signatureCaption}</p>
+            <div className="mt-10 md:mt-auto md:pt-10">
+              <p className="eyebrow text-muted">I work across</p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-ink">
+                {categories.map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/work/${c.id}/`} className="link-underline hover:text-accent">
+                      {c.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -52,7 +56,7 @@ export default function Home() {
             <div className="md:flex-1">
               <DataToDecision />
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[12px] text-muted">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 tabular-nums text-[13px] text-muted">
               <p>{hero.caption}</p>
               {site.openToWork ? (
                 <p className="inline-flex items-center gap-2 text-ink">
@@ -65,60 +69,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── 30-SECOND SNAPSHOT ───────── */}
-      <section aria-labelledby="snapshot-title" className="container-x pt-32 md:pt-40">
+      {/* ───────── AT A GLANCE ───────── */}
+      <section aria-labelledby="snapshot-title" className="container-x section-y">
         <SectionHeading
           id="snapshot-title"
-          kicker="In 30 seconds"
-          title="Data & AI, from pipeline to product."
-          intro="A quick read for recruiters and hiring managers: who I am, what I build, and where to look first."
+          kicker="At a glance"
+          title="A quick overview"
+          intro="Who I am, where I have worked and which projects to look at first."
         />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="bg-paper p-7 md:p-8">
-            <p className="mono-label text-muted">Who</p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink">
-              Data &amp; AI professional in {site.location}, connecting engineering, analytics, business strategy and product innovation.
+        <div className="mt-8 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="bg-paper p-6">
+            <p className="eyebrow text-muted">Who I am</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">
+              I am a {site.role} based in {site.location}. I work on analytics, data engineering, AI and product, and I like to connect this work to what the business actually needs.
             </p>
           </Reveal>
-          <Reveal className="bg-paper p-7 md:p-8" delay={60}>
-            <p className="mono-label text-muted">Path</p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink">
-              Biotechnology → Business Development → Business Analytics → Data Engineering → AI.{" "}
-              <Link href="/story/" className="link-underline text-accent">
-                My story
+          <Reveal className="bg-paper p-6" delay={60}>
+            <p className="eyebrow text-muted">Industries</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{industries.join(" · ")}</p>
+            <p className="mt-2 text-[13.5px] text-muted">
+              Five companies since 2017.{" "}
+              <Link href="/experience/" className="link-underline text-ink">
+                See experience
               </Link>
             </p>
           </Reveal>
-          <Reveal className="bg-paper p-7 md:p-8" delay={120}>
-            <p className="mono-label text-muted">Education</p>
-            <ul className="mt-4 space-y-2 text-[17px] leading-relaxed text-ink">
+          <Reveal className="bg-paper p-6" delay={120}>
+            <p className="eyebrow text-muted">AI work</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">
+              I have built a Text-to-SQL agent, a document Q&amp;A system that shows its sources, and a churn model with an AI assistant that suggests the next step.{" "}
+              <Link href="/work/ai/" className="link-underline text-accent">
+                AI projects
+              </Link>
+            </p>
+          </Reveal>
+          <Reveal className="bg-paper p-6">
+            <p className="eyebrow text-muted">Product thinking</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">
+              I have written {concepts.length} product concepts around my own prototypes. Each one covers the users, requirements, roadmap and how success would be measured.{" "}
+              <Link href="/work/product/" className="link-underline text-accent">
+                Product work
+              </Link>
+            </p>
+          </Reveal>
+          <Reveal className="bg-paper p-6" delay={60}>
+            <p className="eyebrow text-muted">Education</p>
+            <ul className="mt-3 space-y-2 text-[15px] leading-snug text-ink">
               {education.map((e) => (
                 <li key={e.degree}>
                   {e.degree}
-                  {e.school ? <span className="text-muted"> — {e.school}</span> : null}
+                  <span className="block text-[13.5px] text-muted">{e.school}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal className="bg-paper p-7 md:p-8">
-            <p className="mono-label text-muted">Core stack</p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink">
-              Python · SQL · PySpark · Databricks · Snowflake · dbt · Airflow · Kafka · Tableau · Power BI · LLMs &amp; RAG
-            </p>
-          </Reveal>
-          <Reveal className="bg-paper p-7 md:p-8" delay={60}>
-            <p className="mono-label text-muted">Industries</p>
-            <p className="mt-4 text-[17px] leading-relaxed text-ink">{industries.join(" · ")}</p>
-            <p className="mt-3 text-[14px] text-muted">
-              {experience.map((e) => e.company).join(", ")}.{" "}
-              <Link href="/experience/" className="link-underline text-ink">
-                Experience
-              </Link>
-            </p>
-          </Reveal>
-          <Reveal className="bg-paper p-7 md:p-8" delay={120}>
-            <p className="mono-label text-muted">Start here</p>
-            <ul className="mt-4 space-y-2 text-[16px]">
+          <Reveal className="bg-paper p-6" delay={120}>
+            <p className="eyebrow text-muted">Start here</p>
+            <ul className="mt-3 space-y-1.5 text-[15px]">
               {strongest.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/work/${p.slug}/`} className="link-underline text-ink">
@@ -129,35 +136,24 @@ export default function Home() {
             </ul>
           </Reveal>
         </div>
-        <Reveal className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            Connect on LinkedIn <span aria-hidden>↗</span>
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn-ghost">
-            Email me
-          </a>
-          <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            GitHub ↗
-          </a>
-        </Reveal>
       </section>
 
       {/* ───────── FEATURED WORK ───────── */}
-      <section aria-labelledby="featured-title" className="container-x pt-32 md:pt-40">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <section aria-labelledby="featured-title" className="container-x section-y">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
             id="featured-title"
             kicker="Selected work"
-            title="Built end to end, measured honestly."
-            intro="Data platforms, analytics and AI — each with architecture, tests and documented results. Projects on synthetic data say so."
+            title="Featured projects"
+            intro="Each of these has a working repository and real output. Every project also says clearly what data it uses."
           />
           <Reveal>
-            <Link href="/work/" className="link-underline font-mono text-[13px] text-ink">
+            <Link href="/work/" className="link-underline tabular-nums text-[13px] text-ink">
               All work →
             </Link>
           </Reveal>
         </div>
-        <div className="mt-16 grid gap-x-10 gap-y-20 md:grid-cols-2">
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {featured.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 120}>
               <ProjectCard project={toCard(p)} size="lg" />
@@ -166,21 +162,23 @@ export default function Home() {
         </div>
 
         {/* Tableau strip */}
-        <Reveal className="mt-28">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-10">
+        <Reveal className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-8">
             <div>
-              <p className="mono-label text-accent">Tableau Public</p>
-              <h3 className="display mt-3 text-[28px] text-ink md:text-[34px]">Interactive dashboards</h3>
-              <p className="mt-2 text-[15px] text-muted">{totalTableauViews.toLocaleString("en-US")} views across {tableau.length} public dashboards.</p>
+              <p className="eyebrow text-accent">Tableau Public</p>
+              <h3 className="display mt-2 text-[20px] text-ink md:text-[22px]">Interactive dashboards</h3>
+              <p className="mt-1 text-[14px] text-muted">
+                {tableau.length} public dashboards with {totalTableauViews.toLocaleString("en-US")} views so far.
+              </p>
             </div>
-            <a href={site.links.tableau} target="_blank" rel="noopener noreferrer" className="link-underline font-mono text-[13px] text-ink">
+            <a href={site.links.tableau} target="_blank" rel="noopener noreferrer" className="link-underline tabular-nums text-[13px] text-ink">
               Tableau profile ↗
             </a>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {tableau.map((p) => (
               <Link key={p.slug} href={`/work/${p.slug}/`} className="group">
-                <div className="overflow-hidden rounded-[14px] border border-line bg-white">
+                <div className="overflow-hidden rounded-[12px] border border-line bg-white">
                   <Image
                     src={p.image!.src}
                     alt={p.image!.alt}
@@ -189,7 +187,7 @@ export default function Home() {
                     className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
-                <p className="mt-3 text-[15px] text-ink transition-colors group-hover:text-accent">{p.title}</p>
+                <p className="mt-2 text-[14px] text-ink transition-colors group-hover:text-accent">{p.title}</p>
               </Link>
             ))}
           </div>
@@ -197,46 +195,33 @@ export default function Home() {
       </section>
 
       {/* ───────── BY ROLE ───────── */}
-      <section aria-labelledby="roles-title" className="container-x pt-32 md:pt-40">
+      <section aria-labelledby="roles-title" className="container-x section-y">
         <SectionHeading
           id="roles-title"
           kicker="Hiring for a specific role?"
-          title="See the work that matters to you."
-          intro="Pick the role you're hiring for and the projects re-sort to the most relevant evidence."
+          title="Find the work that fits the role"
+          intro="Choose a role and you will see the projects that are most relevant to it."
         />
-        <div className="mt-12">
+        <div className="mt-8">
           <WorkExplorer projects={projects.map(toCard)} limit={6} compact />
         </div>
-        <p className="mt-12">
+        <p className="mt-10">
           <Link href="/work/" className="btn-ghost">
-            Browse all {projects.length} projects →
+            See all {projects.length} projects →
           </Link>
         </p>
       </section>
 
-      {/* ───────── EXPERTISE ───────── */}
-      <section aria-labelledby="skills-title" className="container-x pt-32 md:pt-40">
-        <SectionHeading
-          id="skills-title"
-          kicker="Technical expertise"
-          title="Breadth that connects. Depth that ships."
-          intro="Seven areas I work across — no percentage bars, just the tools and the projects that show them."
-        />
-        <div className="mt-14">
-          <SkillsGrid />
-        </div>
-      </section>
-
       {/* ───────── EXPERIENCE PREVIEW ───────── */}
-      <section aria-labelledby="exp-title" className="container-x pt-32 md:pt-40">
-        <SectionHeading id="exp-title" kicker="Experience" title="Enterprise data across five industries." />
-        <ul className="mt-12 divide-y divide-line border-y border-line">
+      <section aria-labelledby="exp-title" className="container-x section-y">
+        <SectionHeading id="exp-title" kicker="Experience" title="Five companies in five industries" />
+        <ul className="mt-8 divide-y divide-line border-y border-line">
           {experience.map((e, i) => (
             <Reveal as="li" key={e.id} delay={i * 50}>
-              <Link href={`/experience/#${e.id}`} className="group grid items-baseline gap-2 py-7 md:grid-cols-12">
-                <span className="display text-[24px] text-ink transition-colors group-hover:text-accent md:col-span-5 md:text-[30px]">{e.company}</span>
-                <span className="mono-label text-muted md:col-span-2">{e.industry}</span>
-                <span className="text-[15px] text-muted md:col-span-4">{e.focus.slice(0, 3).join(" · ")}</span>
+              <Link href={`/experience/#${e.id}`} className="group grid items-baseline gap-1 py-4 md:grid-cols-12 md:gap-4">
+                <span className="display text-[18px] text-ink transition-colors group-hover:text-accent md:col-span-5 md:text-[20px]">{e.company}</span>
+                <span className="eyebrow text-muted md:col-span-3">{e.industry}</span>
+                <span className="tabular-nums text-[13px] text-muted md:col-span-3">{e.dates}</span>
                 <span aria-hidden className="hidden text-right text-ink transition-transform group-hover:translate-x-1 md:col-span-1 md:block">→</span>
               </Link>
             </Reveal>

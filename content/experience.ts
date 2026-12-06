@@ -1,99 +1,74 @@
 /**
- * Professional experience — the single source for the /experience timeline and the homepage snapshot.
+ * Professional experience, newest first. The single source for the /experience timeline
+ * and the homepage summary.
  *
- * HOW TO UPDATE
- * - Replace every value marked PLACEHOLDER (role, dates, location) with your real details.
- * - Reorder the array to put the most recent role first (the order below is a guess: Globe Life first,
- *   then the order the companies were listed).
- * - `focus` lists the areas you gave for each role. Keep it factual.
- * - Add verified outcomes to `highlights` (one sentence each). Leave it empty rather than guessing.
+ * `role` is a portfolio role label, not an official job title (a note on the page says so).
  */
 
-export const PLACEHOLDER_ROLE = "Role — to be added";
-export const PLACEHOLDER_DATES = "Dates — to be added";
+export const ROLE_LABEL = "Data Consultant";
+export const ROLE_NOTE = "Note: I use Data Consultant here as a portfolio label to describe the work. It is not an official job title.";
 
 export type Experience = {
   id: string;
   company: string;
-  /** PLACEHOLDER until filled in. */
   role: string;
-  /** PLACEHOLDER until filled in, e.g. "Jan 2024 — Present". */
   dates: string;
-  /** Optional, e.g. "Dallas, Texas". Empty string hides it. */
-  location: string;
   industry: string;
-  /** One-line framing of the work, built only from the focus areas provided. */
-  summary: string;
   focus: string[];
-  /** Stack mentioned for this role (only what was provided). */
-  stack: string[];
-  /** Verified outcomes. Empty until provided. */
-  highlights: string[];
+  summary: string;
 };
 
 export const experience: Experience[] = [
   {
     id: "globe-life",
     company: "Globe Life",
-    role: PLACEHOLDER_ROLE,
-    dates: PLACEHOLDER_DATES,
-    location: "",
+    role: ROLE_LABEL,
+    dates: "March 2024 – Present",
     industry: "Insurance",
+    focus: ["Enterprise Analytics", "Data Engineering", "AI & Automation"],
     summary:
-      "Enterprise insurance analytics and cloud data engineering — building the pipelines and BI that analysts and the business rely on.",
-    focus: ["Enterprise insurance analytics", "Cloud data engineering", "ETL", "Business intelligence"],
-    stack: ["Databricks", "Snowflake", "PySpark", "Python", "SQL"],
-    highlights: [],
+      "I work on enterprise data platforms at Globe Life, supporting insurance analytics, business intelligence and reporting. Most of my work is on the data engineering side. I build and maintain ETL pipelines with Databricks, PySpark, Python and SQL, and I work with data in Snowflake so that analysts and business teams can find the data they need and trust it. I also work on AI and automation, looking at how these tools can help the business once the data underneath is reliable.",
   },
   {
     id: "milliporesigma",
     company: "MilliporeSigma",
-    role: PLACEHOLDER_ROLE,
-    dates: PLACEHOLDER_DATES,
-    location: "",
-    industry: "Life sciences",
+    role: ROLE_LABEL,
+    dates: "July 2023 – May 2024",
+    industry: "Life Sciences",
+    focus: ["Life Sciences Analytics", "Data Engineering", "Data Innovation"],
     summary:
-      "Data integration, analytics and reporting on a modern data platform in a life sciences setting.",
-    focus: ["Life sciences data", "Data integration", "Analytics & reporting", "Modern data platforms"],
-    stack: ["Snowflake"],
-    highlights: [],
+      "At MilliporeSigma I worked on data integration, analytics and reporting for life sciences business operations. I brought data from different sources together on Snowflake and worked on making it more reliable and easier to access, so that teams could do better analysis with it.",
   },
   {
     id: "mettler-toledo",
     company: "Mettler Toledo",
-    role: PLACEHOLDER_ROLE,
-    dates: PLACEHOLDER_DATES,
-    location: "",
-    industry: "Precision instruments",
-    summary: "Data integration, ETL and data warehousing feeding business intelligence and enterprise analytics.",
-    focus: ["Data integration", "ETL", "Data warehousing", "Business intelligence", "Enterprise analytics"],
-    stack: [],
-    highlights: [],
+    role: ROLE_LABEL,
+    dates: "April 2020 – July 2022",
+    industry: "Precision Instruments",
+    focus: ["Data Integration", "Data Warehousing", "Business Intelligence"],
+    summary:
+      "At Mettler Toledo I worked on enterprise data integration and data warehousing. I built ETL processes that moved and transformed data from business systems into the warehouse, and I supported the reports and BI dashboards that business teams used for analysis.",
   },
   {
     id: "genetix-biotech",
-    company: "Genetix Biotech Asia Private Limited",
-    role: PLACEHOLDER_ROLE,
-    dates: PLACEHOLDER_DATES,
-    location: "",
+    company: "Genetix Biotech Asia",
+    role: ROLE_LABEL,
+    dates: "February 2018 – April 2020",
     industry: "Biotechnology",
-    summary: "Data integration, ETL and data warehousing feeding business intelligence and enterprise analytics.",
-    focus: ["Data integration", "ETL", "Data warehousing", "Business intelligence", "Enterprise analytics"],
-    stack: [],
-    highlights: [],
+    focus: ["Data Analytics", "Data Integration", "Business Intelligence"],
+    summary:
+      "At Genetix Biotech Asia I worked on data integration, reporting and analysis for a biotechnology business. I combined data from different systems through ETL, prepared reports and supported business intelligence, so that decisions were based on clear numbers.",
   },
   {
     id: "xcelris-genomics",
     company: "Xcelris Genomics",
-    role: PLACEHOLDER_ROLE,
-    dates: PLACEHOLDER_DATES,
-    location: "",
-    industry: "Genomics",
-    summary: "Where science met the commercial side: data reporting, product management and business development.",
-    focus: ["Data reporting", "Product management", "Business development"],
-    stack: [],
-    highlights: [],
+    role: ROLE_LABEL,
+    dates: "April 2017 – January 2018",
+    industry: "Genomics and Life Sciences",
+    focus: ["Product Management", "Business Development", "Data Reporting"],
+    summary:
+      "My career started at Xcelris Genomics. I worked across genomics products, business development and data reporting, and I handled customer requirements. Here I learnt how scientific products are sold and what the commercial side of a business needs from data.",
   },
 ];
 
-export const industries = ["Insurance", "Life sciences", "Precision instruments", "Biotechnology", "Genomics"];
+export const industries = ["Insurance", "Life Sciences", "Precision Instruments", "Biotechnology", "Genomics"];

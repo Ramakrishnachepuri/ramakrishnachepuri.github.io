@@ -2,7 +2,7 @@
   "name": "ramakrishnachepuri.github.io",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Ramakrishna Chepuri — Data & AI.",
+  "description": "Personal portfolio of Ramakrishna Chepuri, Data & AI Consultant.",
   "scripts": {
     "dev": "next dev",
     "sync:github": "node scripts/sync-github.mjs",
