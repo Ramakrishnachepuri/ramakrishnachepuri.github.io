@@ -118,7 +118,7 @@ export const projects: Project[] = [
         { title: "Sources", nodes: [{ label: "RxNav / RxNorm" }, { label: "openFDA · DailyMed" }, { label: "MedlinePlus Connect" }] },
         { title: "Output", nodes: [{ label: "Answer + citations" }, { label: "Flags · timeline · doctor questions" }] },
       ],
-      note: "API keys stay in server environment variables. The browser demo on this page has no server: it runs a TypeScript port of the parser and safety rules, and a parity test checks it gives the same results as the Python code.",
+      note: "API keys stay in server environment variables. The browser demo on this page has no server: it runs a TypeScript port of the parser and safety rules, and a parity test checks it gives the same results as the Python code. Beyond the recorded answers, it answers common questions from short summaries of the 52 cached MedlinePlus pages in English, Telugu and Hindi, each citing its page, picked by a keyword and alias match. If nothing matches, it says the question is outside the demo.",
     },
     workflow: {
       lanes: [
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "Possible emergencies (chest pain, stroke signs, trouble breathing, suicidal thoughts, overdose, severe bleeding and similar) stop everything and show 911 for the US, 112 or 108 for India, 988 and Tele-MANAS 14416 first, in English, Telugu and Hindi.",
       "Requests for a diagnosis, a prescription, a dose or a change to a medicine are refused with a pointer to the doctor or pharmacist.",
       "Lab values are flagged only against the range on the report. If a report has no range, no flag is shown.",
-      "Telugu and Hindi answers are labelled as machine translated and not reviewed by a medical translator.",
+      "Telugu and Hindi text in the browser demo was written with AI help and is labelled \"Translated with AI help, not yet reviewed by a medical translator\". No medical translator has reviewed it.",
       "The public demo has no server. Files are read in the browser and never sent or stored, and the page asks people not to upload real records. API keys live only on the server.",
     ],
     resultsLabel: "Business value and evaluation results",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       { value: "9 of 10", label: "Made up claims removed", note: "Tuned on this same set of 10, so this number is optimistic. One false claim still gets through." },
       { value: "129 / 129", label: "Report fields extracted", note: "On 13 sample reports I generated myself. Not evidence for other labs' layouts." },
     ],
-    resultsNote: "The four numbers above are from offline mode, which is what CI runs. With a real local model (qwen2.5:3b through Ollama on a CPU-only machine), 18 of 20 grounded questions were answered and 17 cited the expected MedlinePlus page. The verifier kept 29 of the model's 44 draft sentences (65.9%) and removed the rest for having no citation or an unsupported one, so every final answer had valid citations. All 6 questions outside the sources were correctly not answered. Translation was weak: none of the 8 Telugu and Hindi answers in the eval passed the checks, so all fell back to English. While recording the demo, 2 translations passed the automatic checks but had the wrong meaning when I read them, so I replaced them with the English answer too. The emergency, scope and fabricated claim results come from the rules and the verifier, so they were the same with the model.",
+    resultsNote: "The four numbers above are from offline mode, which is what CI runs. With a real local model (qwen2.5:3b through Ollama on a CPU-only machine), 18 of 20 grounded questions were answered and 17 cited the expected MedlinePlus page. The verifier kept 29 of the model's 44 draft sentences (65.9%) and removed the rest for having no citation or an unsupported one, so every final answer had valid citations. All 6 questions outside the sources were correctly not answered. Translation was weak: none of the 8 Telugu and Hindi answers in the eval passed the checks, so all fell back to English. While recording the demo, 2 translations passed the automatic checks but had the wrong meaning when I read them, so I replaced them with the English answer too. The emergency, scope and fabricated claim results come from the rules and the verifier, so they were the same with the model. After feedback that Telugu users still saw English, I replaced the 12 recorded Telugu and Hindi answers with text written with AI help from each English answer and its MedlinePlus section, and added the topic summaries above. These translations are not measured by the numbers on this page and have not been reviewed by a medical translator.",
     roadmap: [
       { phase: "Now", items: ["Lab reports, medicines, timeline and family dashboard with synthetic data", "Offline and local model modes with a saved evaluation", "Browser demo on this page"] },
       { phase: "Next", items: ["Entailment based citation check for fluent false claims", "Telugu and Hindi answers reviewed by a medical translator", "Report layouts from more labs in the test set", "A larger local model compared on the same evaluation"] },
@@ -176,7 +176,8 @@ export const projects: Project[] = [
     learnings: [
       "Most of the safety came from code around the model: the parser, the report's own ranges, the safety rules and the citation check. The model only writes sentences from passages it was given.",
       "A word overlap citation check catches most made up claims but not a fluent false claim that reuses a source's words. My verifier still keeps \"A complete blood count can diagnose every type of cancer\".",
-      "Automatic translation checks are not enough. Two answers from the small model passed the checks but had the wrong meaning when I read them, so I showed the English answer instead.",
+      "Automatic translation checks are not enough. Two answers from the small model passed the checks but had the wrong meaning when I read them. Showing English as a fallback was honest but not useful to a Telugu reader, so the demo now uses Telugu and Hindi written ahead of time with AI help, clearly labelled as not yet reviewed.",
+      "Keyword matching is simple and predictable, but it only knows the topics in its alias table and can pick the nearest page. A question about kidney stones, for example, gets the chronic kidney disease summary.",
       "Measuring on samples I generated myself only tells me the parser handles that layout. Real reports from other labs are the next test set.",
     ],
     openItems: ["Entailment check for citations", "Reviewed Telugu and Hindi", "More report layouts", "Larger local model comparison"],
