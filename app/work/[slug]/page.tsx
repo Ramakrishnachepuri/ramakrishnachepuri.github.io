@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+import EaaDemo from "@/components/eaa/EaaDemo";
 import ProjectCard, { toCard } from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import StatusBadge from "@/components/StatusBadge";
@@ -94,6 +95,11 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
               Live dashboard <span aria-hidden>↗</span>
             </a>
           ) : null}
+          {p.browserDemo ? (
+            <a href="#demo" className="btn-ghost">
+              Try the browser demo <span aria-hidden>↓</span>
+            </a>
+          ) : null}
           <span className="tabular-nums text-[13px] text-muted">
             {[
               repo?.language,
@@ -125,6 +131,22 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </Block>
       ) : null}
 
+      {p.browserDemo === "eaa" ? (
+        <Block label="Try it in your browser" id="demo" n={num()}>
+          <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">
+            This is a small working version of the agent that runs on this page. It uses a TypeScript port of the repo&apos;s offline planner, so the input guard, routing, SQL writing,
+            analysis, chart and number validation all happen in your browser. The full app uses a real language model, and you can run it locally from the repository.
+          </p>
+          <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+            One thing is different from the app: the browser does not run a database. The rows for each SQL query the planner can write were computed once on the synthetic DuckDB warehouse
+            and are looked up by the exact SQL. If a question needs a query that is not in that set, the demo says so instead of making up an answer.
+          </p>
+          <div className="mt-6">
+            <EaaDemo />
+          </div>
+        </Block>
+      ) : null}
+
       <Block label={concept ? "Approach" : "Implementation"} id="method" n={num()}>
         <div className="grid gap-10 lg:grid-cols-12">
           <ol className="space-y-3 lg:col-span-8">
@@ -149,6 +171,19 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
           </div>
         </div>
       </Block>
+
+      {p.security?.length ? (
+        <Block label="Security design" id="security" n={num()}>
+          <ul className="max-w-3xl space-y-3">
+            {p.security.map((x) => (
+              <li key={x} className="flex gap-3 text-[15px] leading-[1.6] text-ink">
+                <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-accent" />
+                {x}
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
 
       {p.concept ? (
         <>

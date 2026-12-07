@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageIntro from "@/components/PageIntro";
 import Reveal from "@/components/Reveal";
 import CompCurveExplorer from "@/components/CompCurveExplorer";
+import EaaDemo from "@/components/eaa/EaaDemo";
 import RevenueAtRiskToy from "@/components/RevenueAtRiskToy";
 import { notes } from "@/content/playground";
 import { projects } from "@/content/projects";
@@ -49,6 +50,26 @@ export default function PlaygroundPage() {
       />
 
       {/* AI experiments first */}
+      <section aria-labelledby="exp-agent" className="container-x section-y">
+        <Reveal className="grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="eyebrow text-accent">AI experiment · Agents</p>
+            <h2 id="exp-agent" className="display mt-2 text-[22px] text-ink md:text-[26px]">
+              Ask business questions, see every step
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.6] text-muted md:text-[16px]">
+              A browser demo of the Enterprise Data Intelligence Agent in offline mode. You get the answer, the SQL, a chart, the rows and each agent step. Questions outside the demo get an honest reply, not a made up one.
+            </p>
+            <Link href="/work/enterprise-data-intelligence-agent/" className="link-underline mt-4 inline-block text-[14px] font-medium text-accent">
+              Enterprise Data Intelligence Agent case study →
+            </Link>
+          </div>
+          <div className="md:col-span-8">
+            <EaaDemo />
+          </div>
+        </Reveal>
+      </section>
+
       <section aria-labelledby="exp-ai" className="container-x section-y">
         <Reveal className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">

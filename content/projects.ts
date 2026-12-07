@@ -61,6 +61,10 @@ export type Project = {
   screenshots?: Shot[];
   learnings: string[];
   openItems?: string[];
+  /** How the project protects data and stops unsafe actions. Shown as its own section. */
+  security?: string[];
+  /** Shows the in-browser demo of the project on its case study page. */
+  browserDemo?: "eaa";
   concept?: ConceptDetail;
   related?: string[];
 };
@@ -72,6 +76,73 @@ export const tableauEmbedUrl = (workbook: string, sheet: string) =>
 
 export const projects: Project[] = [
   /* ───────────────────────────── ARTIFICIAL INTELLIGENCE ───────────────────────────── */
+  {
+    slug: "enterprise-data-intelligence-agent",
+    title: "Enterprise Data Intelligence Agent",
+    tagline: "Ask business questions in plain English across a database and company documents, and get checked answers with SQL, charts and sources.",
+    category: "ai",
+    status: "Completed",
+    roles: ["ai-engineer", "ai-data-engineer", "ai-product-manager", "data-engineer", "analytics-engineer", "data-analyst"],
+    repo: "enterprise-agentic-ai-assistant",
+    browserDemo: "eaa",
+    dataNote: "Independent portfolio project. All data is synthetic: sales, customer, insurance and healthcare tables made by the repository's data generator, plus three short policy documents I wrote. It has not been used with any company's data.",
+    value: "Business users can ask a question in plain words and get an answer they can check: the SQL, the rows, a chart and the agent steps are all shown. The agent can only read data, asks a person before it touches personal data, and says clearly when it cannot verify an answer.",
+    overview: "This is a multi agent assistant built with LangGraph. A supervisor reads the question and sends it to the right agents: SQL, document search (RAG), data analysis, data quality, charts and validation. It runs fully on a laptop with a local Ollama model and no paid API key, and it can also use OpenAI or Anthropic Claude.",
+    problem: "In most companies the answer to a simple business question is spread across a warehouse, a few spreadsheets and some policy documents. People wait for an analyst, or they ask a chatbot that gives a confident answer with numbers nobody can trace. For data work that is not good enough. Every number has to come from the data, and the tool must never change or leak data.",
+    solution: "I split the work between small agents, each with one job and its own tools. The SQL agent writes read only SQL that is checked on its syntax tree before it runs. The analyst agent does all the maths in code, so the model only explains numbers it was given. A validation agent then compares every number in the answer with the query result, and replaces the answer with a safe template if something does not match. Requests for personal data stop and wait for a person to approve them.",
+    architecture: {
+      lanes: [
+        { title: "Ask", nodes: [{ label: "Business question", sub: "chat with memory" }, { label: "Input guard", sub: "injection · delete · personal data" }] },
+        { title: "Plan", nodes: [{ label: "Supervisor", sub: "intent and routing", accent: true }, { label: "Human approval", sub: "for personal data" }] },
+        {
+          title: "Work",
+          nodes: [
+            { label: "SQL agent", sub: "DuckDB or PostgreSQL · read only" },
+            { label: "RAG agent", sub: "ChromaDB · cited passages" },
+            { label: "Data quality agent", sub: "missing · duplicates · outliers" },
+          ],
+        },
+        { title: "Analyse", nodes: [{ label: "Data analyst agent", sub: "totals · trends · anomalies" }, { label: "Visualization agent", sub: "Plotly charts" }] },
+        { title: "Check", nodes: [{ label: "Validation agent", sub: "numbers and citations", accent: true }, { label: "Answer + SQL + steps" }] },
+      ],
+      note: "When a query fails, the SQL agent gets the database error back and tries again, up to three attempts in total. If it still fails, the app reports the error instead of guessing.",
+    },
+    stack: ["Python", "LangGraph", "LangChain", "FastAPI", "Ollama", "OpenAI", "Anthropic Claude", "DuckDB", "PostgreSQL", "ChromaDB", "sqlglot", "Pandas", "Plotly", "React", "TypeScript", "Tailwind CSS", "LangSmith", "Docker", "GitHub Actions", "pytest", "Playwright"],
+    methodology: [
+      "Generated a synthetic warehouse with eight tables across sales, customer analytics, insurance and healthcare, with a few planted problems (duplicates, missing emails, outliers) for the data quality agent to find.",
+      "Wrote a semantic catalog and a business glossary, so revenue, readmission rate and churn risk are calculated the same way every time. Relative dates like \"last quarter\" are turned into exact date ranges before the model sees the question.",
+      "Built the graph in LangGraph: supervisor routing, conditional edges, a retry loop for SQL errors, conversation memory in a SQLite checkpointer and a LangGraph interrupt for human approval.",
+      "Kept all maths in code. The analyst agent computes totals, top and bottom values, trends and robust z score anomalies, and the model only puts them into words.",
+      "Added an offline provider: a rule based planner that writes SQL from templates, so the full app, the tests and CI run with no model and no key. The browser demo on this page is a TypeScript port of it.",
+      "Recorded real answers from a small local model (qwen2.5:3b on a 2 core CPU) and kept the failures in the repository next to the successes.",
+    ],
+    security: [
+      "The SQL agent uses a read only connection. Every query is parsed with sqlglot and must be a single SELECT on allowed tables. A LIMIT is added and slow queries are stopped by a timeout.",
+      "Delete, update and similar requests are refused before any SQL is written.",
+      "Simple pattern checks catch prompt injection in questions. Text from uploaded documents is cleaned and always passed to the model as quoted data, never as instructions.",
+      "Questions that ask for emails or other personal data pause for human approval. Without approval nothing runs.",
+      "Uploads are checked for type and size, API keys come only from environment variables, and the app never shows the model's hidden reasoning.",
+    ],
+    results: [
+      { value: "7", label: "Agents behind one supervisor", note: "SQL, RAG, data analyst, data quality, visualization, validation and the supervisor." },
+      { value: "13", label: "Real runs with a local model", note: "qwen2.5:3b on CPU, saved in the repository with their full outputs." },
+      { value: "1 of 13", label: "Answers corrected by validation", note: "The model wrote 1,870 and 1,970 for the claims trend. Neither number is in the data." },
+      { value: "0", label: "Rows changed", note: "A request to delete cancelled orders was blocked before any SQL was written." },
+    ],
+    resultsNote: "These results are honest, not perfect. Before I added an anomaly rule to the glossary, the small model used a column that does not exist three times in a row, and the agent reported the error instead of guessing. After the fix it ran, but its query listed single orders instead of daily totals. The number check passed because the numbers were real, so validation can catch invented numbers but not a wrong grouping. A question that was not in any document (an office dress code) got \"Could not verify\" instead of a made up answer.",
+    screenshots: [
+      { src: "/images/projects/eaa-monthly-revenue.webp", alt: "Monthly revenue answer with a line chart, a table and the agent activity panel", caption: "Monthly revenue with qwen2.5:3b. The first SQL missed the completed orders rule, the guardrail sent it back and the second attempt passed.", width: 1440, height: 900 },
+      { src: "/images/projects/eaa-validation-corrected.webp", alt: "Claims trend answer marked Corrected by validation", caption: "The model's summary had two numbers that were not in the data. Validation replaced it with a safe template and marked the answer as corrected.", width: 1440, height: 900 },
+      { src: "/images/projects/eaa-approval-request.webp", alt: "Approval request before a query that reads customer email addresses", caption: "A request for customer email addresses stops and waits for a person to approve or decline it.", width: 1440, height: 900 },
+    ],
+    learnings: [
+      "A small local model can do this work if the system around it is strict. Most of the quality came from the glossary, the guardrails and the validation agent, not from the model.",
+      "Checking numbers against the data is cheap and it does catch made up figures. It does not catch a query that groups the data the wrong way, so the SQL should always be visible.",
+      "Keeping failed runs in the repository is more useful than hiding them. They showed me exactly which rule to add next.",
+    ],
+    openItems: ["Check grouping and time grain, not only numbers", "Evaluation set with gold SQL for the agent", "Column level masking instead of a full stop for personal data", "Larger local model comparison"],
+    related: ["llm-text-to-sql-agent", "rag-document-qa"],
+  },
   {
     slug: "llm-text-to-sql-agent",
     title: "LLM Text-to-SQL Agent",
