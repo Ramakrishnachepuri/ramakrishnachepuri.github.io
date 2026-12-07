@@ -65,6 +65,8 @@ export type Project = {
   openItems?: string[];
   /** How the project protects data and stops unsafe actions. Shown as its own section. */
   security?: string[];
+  /** The full app published on its own site (opened in a new tab). */
+  appUrl?: string;
   /** Shows the in-browser demo of the project on its case study page. */
   browserDemo?: "eaa" | "medbridge";
   /** Optional product sections, shown only when set. */
@@ -97,6 +99,7 @@ export const projects: Project[] = [
     roles: ["ai-engineer", "ai-data-engineer", "data-engineer", "ai-product-manager", "healthcare-data-analyst"],
     expertise: ["ai-genai", "data-engineering"],
     repo: "medbridge-ai",
+    appUrl: "https://ramakrishnachepuri.github.io/medbridge-ai/",
     browserDemo: "medbridge",
     image: { src: "/images/projects/medbridge-report.webp", alt: "MedBridge AI report analyzer showing lab values flagged against the report's own reference ranges", width: 1440, height: 900 },
     dataNote: "Independent portfolio project. Every report, patient and family member is synthetic and made by the repository's sample generator. Health information comes from MedlinePlus, RxNorm, openFDA and DailyMed. It is for education only, it is not medical advice, and I do not claim clinical validation, medical accuracy or HIPAA compliance.",

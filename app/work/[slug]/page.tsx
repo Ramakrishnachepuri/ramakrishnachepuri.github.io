@@ -96,6 +96,11 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
               Live dashboard <span aria-hidden>↗</span>
             </a>
           ) : null}
+          {p.appUrl ? (
+            <a href={p.appUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" data-testid="open-full-app">
+              Open full app <span aria-hidden>↗</span>
+            </a>
+          ) : null}
           {p.browserDemo ? (
             <a href="#demo" className="btn-ghost">
               Try the browser demo <span aria-hidden>↓</span>
@@ -169,6 +174,14 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             local model, and each one is labelled with the model and date. Any other question gets an honest &quot;outside this demo&quot; reply. Please do not upload real medical
             records. Files you choose are read in your browser and are never sent or stored.
           </p>
+          {p.appUrl ? (
+            <p className="mt-4">
+              <a href={p.appUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                Open full app <span aria-hidden>↗</span>
+              </a>
+              <span className="ml-3 text-[13.5px] text-muted">The same demo on its own page, full width.</span>
+            </p>
+          ) : null}
           <div className="mt-6">
             <MedBridgeDemo />
           </div>
@@ -400,6 +413,14 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
                 <a href={repo.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3">
                   <span className="eyebrow text-muted">GitHub</span>
                   <span className="break-all text-right text-[15px] text-ink group-hover:text-accent">{repo.url.replace("https://", "")} ↗</span>
+                </a>
+              </li>
+            ) : null}
+            {p.appUrl ? (
+              <li>
+                <a href={p.appUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3">
+                  <span className="eyebrow text-muted">Full app</span>
+                  <span className="break-all text-right text-[15px] text-ink group-hover:text-accent">{p.appUrl.replace("https://", "")} ↗</span>
                 </a>
               </li>
             ) : null}
