@@ -154,11 +154,15 @@ export default function Home() {
           </Reveal>
         </div>
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 120}>
-              <ProjectCard project={toCard(p)} size="lg" />
-            </Reveal>
-          ))}
+          {featured.map((p, i) => {
+            // With an odd number of featured projects, the first card spans both columns so no card is left alone in the last row.
+            const wide = featured.length % 2 === 1 && i === 0;
+            return (
+              <Reveal key={p.slug} delay={wide ? 0 : ((i - (featured.length % 2)) % 2) * 120} className={wide ? "md:col-span-2" : undefined}>
+                <ProjectCard project={toCard(p)} size={wide ? "wide" : "lg"} />
+              </Reveal>
+            );
+          })}
         </div>
 
         {/* Tableau strip */}

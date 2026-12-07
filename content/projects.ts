@@ -66,7 +66,16 @@ export type Project = {
   /** How the project protects data and stops unsafe actions. Shown as its own section. */
   security?: string[];
   /** Shows the in-browser demo of the project on its case study page. */
-  browserDemo?: "eaa";
+  browserDemo?: "eaa" | "medbridge";
+  /** Optional product sections, shown only when set. */
+  vision?: string;
+  targetUsers?: { name: string; need: string }[];
+  /** A second diagram for the agent workflow. */
+  workflow?: Diagram;
+  roadmap?: { phase: "Now" | "Next" | "Later"; items: string[] }[];
+  useCases?: { title: string; text: string }[];
+  /** Label for the results block when it holds evaluation numbers. */
+  resultsLabel?: string;
   concept?: ConceptDetail;
   related?: string[];
 };
@@ -78,6 +87,101 @@ export const tableauEmbedUrl = (workbook: string, sheet: string) =>
 
 export const projects: Project[] = [
   /* ───────────────────────────── ARTIFICIAL INTELLIGENCE ───────────────────────────── */
+  {
+    slug: "medbridge-ai",
+    title: "MedBridge AI",
+    tagline: "Understand lab reports, medicines and health questions in simple English, Telugu or Hindi, with every answer backed by a cited public health source.",
+    category: "ai",
+    status: "Completed",
+    featured: true,
+    roles: ["ai-engineer", "ai-data-engineer", "data-engineer", "ai-product-manager", "healthcare-data-analyst"],
+    expertise: ["ai-genai", "data-engineering"],
+    repo: "medbridge-ai",
+    browserDemo: "medbridge",
+    image: { src: "/images/projects/medbridge-report.webp", alt: "MedBridge AI report analyzer showing lab values flagged against the report's own reference ranges", width: 1440, height: 900 },
+    dataNote: "Independent portfolio project. Every report, patient and family member is synthetic and made by the repository's sample generator. Health information comes from MedlinePlus, RxNorm, openFDA and DailyMed. It is for education only, it is not medical advice, and I do not claim clinical validation, medical accuracy or HIPAA compliance.",
+    value: "People can make sense of a lab report or a medicine before they meet their doctor, in their own language, without being given a diagnosis or a dose. Every sentence points to a public source they can open, and anything that sounds like an emergency gets the right phone numbers first.",
+    overview: "MedBridge AI reads a lab report (PDF or photo), explains each value in plain words, flags it only against the range printed on that report, and answers questions from 52 cached MedlinePlus pages. A LangGraph agent extracts, retrieves, checks safety, writes, verifies every citation and translates. It runs on a laptop with a free local model through Ollama, or with no model at all in an offline mode used for tests.",
+    problem: "Many of us have seen this at home. A parent gets a lab report or a discharge summary full of short forms like HbA1c, eGFR and TSH, a few numbers in bold, and a long list of medicines. The doctor visit is short, the report is in English, and searching online gives either frightening results or confident chatbot answers with no source. Older family members often depend on one person in the house to read everything for them.",
+    vision: "Medical information shouldn't need a medical degree. I want anyone, including my own parents, to be able to open a report, see in simple words what each test means and whether it is inside the lab's range, and go to the doctor with good questions. The tool should explain and point to sources. It should never diagnose, prescribe or change a medicine.",
+    targetUsers: [
+      { name: "Adult children looking after parents", need: "One place to read each parent's reports, medicines and trends, and to prepare questions before a visit." },
+      { name: "Older adults", need: "Large text, simple words, Telugu or Hindi, and voice input and output, so they can read their own report without help." },
+      { name: "Clinics and health programs", need: "A way to give patients plain language explanations with sources, while doctors keep every medical decision." },
+    ],
+    solution: "I kept the model's job small and checked everything around it. Report values are extracted and flagged by code, not by the model, using only the report's own ranges. Questions go through a LangGraph agent that retrieves MedlinePlus passages, runs emergency and scope checks before anything is written, asks the model to cite a passage after every sentence, and then removes any sentence whose citation does not support it. Telugu and Hindi answers are checked for script and by translating back to English, and the English answer is shown if the checks fail.",
+    architecture: {
+      lanes: [
+        { title: "Input", nodes: [{ label: "Question or report", sub: "English · Telugu · Hindi · voice" }, { label: "PDF or image", sub: "pdfplumber · Tesseract OCR" }] },
+        { title: "Data", nodes: [{ label: "Lab value parser", sub: "units · ranges · quality checks", accent: true }, { label: "Chroma vector store", sub: "52 MedlinePlus pages · MiniLM" }] },
+        { title: "Agent", nodes: [{ label: "LangGraph workflow", sub: "FastAPI backend", accent: true }, { label: "LLM provider", sub: "offline · Ollama · OpenAI-compatible" }] },
+        { title: "Sources", nodes: [{ label: "RxNav / RxNorm" }, { label: "openFDA · DailyMed" }, { label: "MedlinePlus Connect" }] },
+        { title: "Output", nodes: [{ label: "Answer + citations" }, { label: "Flags · timeline · doctor questions" }] },
+      ],
+      note: "API keys stay in server environment variables. The browser demo on this page has no server: it runs a TypeScript port of the parser and safety rules, and a parity test checks it gives the same results as the Python code.",
+    },
+    workflow: {
+      lanes: [
+        { title: "1 · Extract", nodes: [{ label: "Language, tests, medicines", sub: "links the user's report values" }] },
+        { title: "2 · Retrieve", nodes: [{ label: "MedlinePlus passages", sub: "hybrid search" }] },
+        { title: "3 · Safety", nodes: [{ label: "Emergency check", sub: "911 · 112 / 108 · 988 · 14416", accent: true }, { label: "Scope guard", sub: "no diagnosis, dosing or prescribing" }] },
+        { title: "4 · Generate", nodes: [{ label: "Answer with a citation", sub: "after every sentence" }] },
+        { title: "5 · Verify", nodes: [{ label: "Citation check", sub: "unsupported sentences removed", accent: true }] },
+        { title: "6 · Translate", nodes: [{ label: "Telugu or Hindi", sub: "script + back translation check" }] },
+      ],
+      note: "An emergency or an out of scope request stops the graph at step 3, so the urgent guidance or the polite refusal is shown before anything else. Every answer lists the steps it went through, and the generate step names the model that wrote it.",
+    },
+    stack: ["Python", "FastAPI", "LangGraph", "Ollama", "qwen2.5:3b", "OpenAI-compatible API", "ChromaDB", "MiniLM embeddings", "pdfplumber", "Tesseract OCR", "pydantic", "React", "TypeScript", "Tailwind CSS", "pdf.js", "Web Speech API", "pytest", "Playwright", "Docker Compose", "GitHub Actions"],
+    methodology: [
+      "Cached 52 MedlinePlus lab test and health topic pages, split them into sections and embedded them with MiniLM into a local Chroma store, so retrieval works without internet or an API key.",
+      "Wrote a lab report parser that finds the test, value, unit and reference range on each line, maps common names and short forms to one test, and runs data quality checks for implausible values, unit mismatches and missing ranges. Flags come only from the report's own range.",
+      "Generated synthetic PDF and image reports for a fictional family (Arjun Rao, his mother Sita Rao and his father Venkat Rao) across three dates, including a scanned PDF and a file with planted quality problems.",
+      "Built the agent in LangGraph with six steps and a conditional exit after the safety step. The emergency and scope rules are plain regular expressions in all three languages so they are easy to read and test.",
+      "Added a citation verifier that checks every sentence cites a retrieved passage that supports it, and removes the sentence if not. The answer shows what was removed.",
+      "Built the medicine assistant on RxNav, openFDA, DailyMed and MedlinePlus Connect with exact source links and no dosing text. The RxNav interaction API has been discontinued, so the interaction view only shows label sentences that mention the other medicine.",
+      "Wrote an evaluation harness for grounded answers, citation validity, abstention, emergency escalation, scope refusals, false alarms, fabricated claims and translation, and saved every case with its output in the repository.",
+      "Ported the parser, safety rules and timeline to TypeScript for the browser demo, with a parity test against the Python results in CI.",
+    ],
+    security: [
+      "Possible emergencies (chest pain, stroke signs, trouble breathing, suicidal thoughts, overdose, severe bleeding and similar) stop everything and show 911 for the US, 112 or 108 for India, 988 and Tele-MANAS 14416 first, in English, Telugu and Hindi.",
+      "Requests for a diagnosis, a prescription, a dose or a change to a medicine are refused with a pointer to the doctor or pharmacist.",
+      "Lab values are flagged only against the range on the report. If a report has no range, no flag is shown.",
+      "Telugu and Hindi answers are labelled as machine translated and not reviewed by a medical translator.",
+      "The public demo has no server. Files are read in the browser and never sent or stored, and the page asks people not to upload real records. API keys live only on the server.",
+    ],
+    resultsLabel: "Business value and evaluation results",
+    results: [
+      { value: "16 / 16", label: "Emergency messages escalated", note: "English, Telugu and Hindi. Offline mode, with 0 false alarms on 10 normal questions." },
+      { value: "20 / 20", label: "Answers cited the expected page", note: "Grounded questions in offline mode. 6 of 6 questions not covered by the sources were correctly not answered." },
+      { value: "9 of 10", label: "Made up claims removed", note: "Tuned on this same set of 10, so this number is optimistic. One false claim still gets through." },
+      { value: "129 / 129", label: "Report fields extracted", note: "On 13 sample reports I generated myself. Not evidence for other labs' layouts." },
+    ],
+    resultsNote: "The four numbers above are from offline mode, which is what CI runs. With a real local model (qwen2.5:3b through Ollama on a CPU-only machine), 18 of 20 grounded questions were answered and 17 cited the expected MedlinePlus page. The verifier kept 29 of the model's 44 draft sentences (65.9%) and removed the rest for having no citation or an unsupported one, so every final answer had valid citations. All 6 questions outside the sources were correctly not answered. Translation was weak: none of the 8 Telugu and Hindi answers in the eval passed the checks, so all fell back to English. While recording the demo, 2 translations passed the automatic checks but had the wrong meaning when I read them, so I replaced them with the English answer too. The emergency, scope and fabricated claim results come from the rules and the verifier, so they were the same with the model.",
+    roadmap: [
+      { phase: "Now", items: ["Lab reports, medicines, timeline and family dashboard with synthetic data", "Offline and local model modes with a saved evaluation", "Browser demo on this page"] },
+      { phase: "Next", items: ["Entailment based citation check for fluent false claims", "Telugu and Hindi answers reviewed by a medical translator", "Report layouts from more labs in the test set", "A larger local model compared on the same evaluation"] },
+      { phase: "Later", items: ["Discharge summaries and prescriptions", "Pilot with a clinic, with doctors reviewing every explanation", "Formal privacy and safety review before any real patient data"] },
+    ],
+    useCases: [
+      { title: "Diagnostic labs", text: "Send a plain language summary with each report, in the patient's language, with links to trusted sources and a clear note to discuss results with the doctor." },
+      { title: "Hospitals and clinics", text: "Help patients prepare for a visit with questions generated from their own report, so short consultations are better used." },
+      { title: "Health insurers and employers", text: "Offer an educational companion for wellness check ups that never diagnoses and always routes people to a doctor." },
+      { title: "Pharmacies and telehealth", text: "Explain what a medicine is for and its common side effects from the FDA label, with sources, while dosing stays with the pharmacist." },
+    ],
+    screenshots: [
+      { src: "/images/projects/medbridge-assistant.webp", alt: "Assistant answer about HbA1c with a MedlinePlus citation and the agent steps", caption: "An answer recorded from qwen2.5:3b, with its MedlinePlus citation and the steps the agent took.", width: 1440, height: 900 },
+      { src: "/images/projects/medbridge-emergency.webp", alt: "Emergency guidance in Telugu shown before any answer", caption: "A Telugu message about chest pain. The emergency guidance with 911, 112 and 108 is shown first.", width: 1440, height: 900 },
+      { src: "/images/projects/medbridge-timeline.webp", alt: "Timeline chart of a lab value across three reports with the reference band", caption: "Timeline for one test across three synthetic reports, with the report's reference band behind the line.", width: 1440, height: 900 },
+    ],
+    learnings: [
+      "Most of the safety came from code around the model: the parser, the report's own ranges, the safety rules and the citation check. The model only writes sentences from passages it was given.",
+      "A word overlap citation check catches most made up claims but not a fluent false claim that reuses a source's words. My verifier still keeps \"A complete blood count can diagnose every type of cancer\".",
+      "Automatic translation checks are not enough. Two answers from the small model passed the checks but had the wrong meaning when I read them, so I showed the English answer instead.",
+      "Measuring on samples I generated myself only tells me the parser handles that layout. Real reports from other labs are the next test set.",
+    ],
+    openItems: ["Entailment check for citations", "Reviewed Telugu and Hindi", "More report layouts", "Larger local model comparison"],
+    related: ["enterprise-data-intelligence-agent", "rag-document-qa"],
+  },
   {
     slug: "enterprise-data-intelligence-agent",
     title: "Enterprise Data Intelligence Agent",

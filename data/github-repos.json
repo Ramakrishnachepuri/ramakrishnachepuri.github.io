@@ -1,7 +1,27 @@
 {
   "user": "Ramakrishnachepuri",
-  "fetchedAt": "2026-12-06",
+  "fetchedAt": "2026-12-07",
   "repos": {
+    "medbridge-ai": {
+      "name": "medbridge-ai",
+      "url": "https://github.com/Ramakrishnachepuri/medbridge-ai",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-07T06:15:46Z",
+      "topics": []
+    },
+    "enterprise-agentic-ai-assistant": {
+      "name": "enterprise-agentic-ai-assistant",
+      "url": "https://github.com/Ramakrishnachepuri/enterprise-agentic-ai-assistant",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-07T03:43:31Z",
+      "topics": []
+    },
     "ramakrishnachepuri.github.io": {
       "name": "ramakrishnachepuri.github.io",
       "url": "https://github.com/Ramakrishnachepuri/ramakrishnachepuri.github.io",
@@ -9,7 +29,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-12-06T15:28:20Z",
+      "updatedAt": "2026-12-07T04:01:03Z",
       "topics": []
     },
     "sales-incentive-compensation-analytics": {

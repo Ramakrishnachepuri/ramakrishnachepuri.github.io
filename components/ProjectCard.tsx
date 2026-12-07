@@ -28,11 +28,11 @@ const firstSentence = (t: string) => {
   return (m ? m[0] : t).trim();
 };
 
-export default function ProjectCard({ project, size = "md", priority = false }: { project: CardProject; size?: "sm" | "md" | "lg"; priority?: boolean }) {
+export default function ProjectCard({ project, size = "md", priority = false }: { project: CardProject; size?: "sm" | "md" | "lg" | "wide"; priority?: boolean }) {
   const cat = categories.find((c) => c.id === project.category);
   return (
-    <Link href={`/work/${project.slug}/`} className="group block focus-visible:outline-offset-8">
-      <div className={`relative overflow-hidden rounded-[14px] border border-line bg-white aspect-[16/10]`}>
+    <Link href={`/work/${project.slug}/`} className={`group block focus-visible:outline-offset-8 ${size === "wide" ? "md:grid md:grid-cols-12 md:items-center md:gap-8 lg:gap-10" : ""}`}>
+      <div className={`relative overflow-hidden rounded-[14px] border border-line bg-white aspect-[16/10] ${size === "wide" ? "md:col-span-7" : ""}`}>
         {project.image ? (
           <Image
             src={project.image.src}
@@ -48,6 +48,7 @@ export default function ProjectCard({ project, size = "md", priority = false }: 
           </div>
         )}
       </div>
+      <div className={size === "wide" ? "md:col-span-5" : undefined}>
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
         <StatusBadge status={project.status} />
         <span className="eyebrow text-muted">{cat?.label}</span>
@@ -62,6 +63,7 @@ export default function ProjectCard({ project, size = "md", priority = false }: 
       <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-medium text-accent">
         <span className="link-underline">View case study</span> <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
       </span>
+      </div>
     </Link>
   );
 }

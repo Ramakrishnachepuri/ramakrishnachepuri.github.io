@@ -10,6 +10,7 @@ export const roles = [
   { id: "ai-product-manager", label: "AI Product Manager" },
   { id: "analytics-engineer", label: "Analytics Engineer" },
   { id: "business-analyst", label: "Business Analyst" },
+  { id: "healthcare-data-analyst", label: "Healthcare Data Analyst" },
 ] as const;
 
 export type RoleId = (typeof roles)[number]["id"];

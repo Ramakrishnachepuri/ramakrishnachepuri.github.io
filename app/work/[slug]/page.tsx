@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import EaaDemo from "@/components/eaa/EaaDemo";
+import MedBridgeDemo from "@/components/medbridge/MedBridgeDemo";
 import ProjectCard, { toCard } from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import StatusBadge from "@/components/StatusBadge";
@@ -121,6 +122,25 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">{p.problem}</p>
       </Block>
 
+      {p.vision ? (
+        <Block label="Product vision" id="vision" n={num()}>
+          <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">{p.vision}</p>
+        </Block>
+      ) : null}
+
+      {p.targetUsers?.length ? (
+        <Block label="Who it is for" id="users" n={num()}>
+          <div className="grid gap-4 md:grid-cols-3">
+            {p.targetUsers.map((x) => (
+              <div key={x.name} className="rounded-[14px] border border-line bg-white p-5">
+                <p className="text-[15.5px] font-medium text-ink">{x.name}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{x.need}</p>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
+
       <Block label={concept ? "Proposed solution" : "Solution"} id="solution" n={num()}>
         <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">{p.solution}</p>
       </Block>
@@ -128,6 +148,30 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       {p.architecture ? (
         <Block label={concept ? "Product flow" : "Project architecture"} id="architecture" n={num()}>
           <ArchitectureDiagram diagram={p.architecture} title={p.title} />
+        </Block>
+      ) : null}
+
+      {p.workflow ? (
+        <Block label="Agentic workflow" id="workflow" n={num()}>
+          <ArchitectureDiagram diagram={p.workflow} title={`${p.title} agent workflow`} />
+        </Block>
+      ) : null}
+
+      {p.browserDemo === "medbridge" ? (
+        <Block label="Try it in your browser" id="demo" n={num()}>
+          <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">
+            This is the MedBridge interface running on this page with synthetic data. Reading a PDF report (with pdf.js), finding the tests, flagging them against the report&apos;s own
+            ranges, the data quality checks, the emergency and safety rules, the timeline and the doctor questions all run live in your browser. Medicine lookups call RxNav, openFDA and
+            MedlinePlus Connect directly, and use a saved copy if those calls fail.
+          </p>
+          <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+            One thing is different from the app: there is no language model here. The assistant answers for the suggested questions were recorded from the real backend running a small
+            local model, and each one is labelled with the model and date. Any other question gets an honest &quot;outside this demo&quot; reply. Please do not upload real medical
+            records. Files you choose are read in your browser and are never sent or stored.
+          </p>
+          <div className="mt-6">
+            <MedBridgeDemo />
+          </div>
         </Block>
       ) : null}
 
@@ -227,7 +271,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </>
       ) : null}
 
-      <Block label={concept ? "Expected value" : "Business value"} id="value" n={num()}>
+      <Block label={p.resultsLabel ?? (concept ? "Expected value" : "Business value")} id="value" n={num()}>
         <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">{p.value}</p>
         {p.results.length ? (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -270,6 +314,36 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
           </p>
         ) : null}
       </Block>
+
+      {p.roadmap?.length ? (
+        <Block label="Product roadmap" id="roadmap" n={num()}>
+          <div className="grid gap-5 md:grid-cols-3">
+            {p.roadmap.map((r) => (
+              <div key={r.phase} className="border-t-2 border-ink pt-3">
+                <p className="text-[15.5px] font-medium text-ink">{r.phase}</p>
+                <ul className="mt-2 space-y-1.5 text-[14px] leading-relaxed text-muted">
+                  {r.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
+
+      {p.useCases?.length ? (
+        <Block label="Business use cases" id="use-cases" n={num()}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {p.useCases.map((u) => (
+              <div key={u.title} className="rounded-[14px] border border-line bg-white p-5">
+                <p className="text-[15.5px] font-medium text-ink">{u.title}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{u.text}</p>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
 
       {hasVisuals ? (
         <Block label={p.tableau ? "Live dashboard" : "Screenshots and output"} id="visuals" n={num()}>
