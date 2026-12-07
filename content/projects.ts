@@ -9,7 +9,7 @@
  * To add a project: copy an entry, give it a unique `slug`, set `category`, `status`, `roles`,
  * and (optionally) `repo`. The GitHub sync then adds stars/language/last-updated automatically.
  */
-import type { CategoryId, RoleId } from "./roles";
+import type { CategoryId, ExpertiseId, RoleId } from "./roles";
 
 export type Status = "Completed" | "Ongoing experiment" | "Proposed concept";
 
@@ -40,6 +40,8 @@ export type Project = {
   statusNote?: string;
   featured?: boolean;
   roles: RoleId[];
+  /** Areas for the "Explore my expertise" filter. A project can be in several. */
+  expertise: ExpertiseId[];
   /** GitHub repo name under the user's account (metadata synced at build time). */
   repo?: string;
   /** Tableau Public workbook (repoUrl + sheet) for interactive embeds. */
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     category: "ai",
     status: "Completed",
     roles: ["ai-engineer", "ai-data-engineer", "ai-product-manager", "data-engineer", "analytics-engineer", "data-analyst"],
+    expertise: ["ai-genai", "analytics-engineering"],
     repo: "enterprise-agentic-ai-assistant",
     browserDemo: "eaa",
     dataNote: "Independent portfolio project. All data is synthetic: sales, customer, insurance and healthcare tables made by the repository's data generator, plus three short policy documents I wrote. It has not been used with any company's data.",
@@ -152,6 +155,7 @@ export const projects: Project[] = [
     statusNote: "The pipeline works and has tests. I am still evaluating it with real LLMs.",
     featured: true,
     roles: ["ai-engineer", "ai-data-engineer", "analytics-engineer", "ai-product-manager", "data-engineer"],
+    expertise: ["ai-genai", "analytics-engineering"],
     repo: "llm-text-to-sql-agent",
     dataNote: "Portfolio project built on a synthetic retail star schema. It has not been run in production.",
     value: "Business teams can get answers to routine data questions without waiting for an analyst. Every answer uses the company's own metric definitions, and the agent can only read data. It cannot change anything.",
@@ -226,6 +230,7 @@ Beauty            |  83226.04
     status: "Ongoing experiment",
     statusNote: "Retrieval has been evaluated. I am still working on scoring answer quality.",
     roles: ["ai-engineer", "ai-data-engineer", "data-engineer"],
+    expertise: ["ai-genai"],
     repo: "rag-document-qa",
     dataNote: "Portfolio project. I wrote the sample documents and the evaluation questions for the repository. The companies and facts in them are fictional.",
     value: "Knowledge that sits in PDFs and internal documents becomes searchable. Every answer points to the passage it came from, so people can check it themselves.",
@@ -272,6 +277,7 @@ Beauty            |  83226.04
     status: "Completed",
     featured: true,
     roles: ["ai-engineer", "ai-data-engineer", "senior-data-analyst", "analytics-engineer", "ai-product-manager", "data-engineer"],
+    expertise: ["ai-genai", "data-engineering"],
     repo: "churnguard-ai",
     dataNote: "Every number here comes from synthetic data that the repository generates. It has not been used on real customers.",
     value: "Retention teams get a short weekly list of the accounts with the most revenue at risk, the reasons for each one and a drafted next step. On the synthetic test set, the top 10% of this list covered 49.3% of the monthly revenue that churned.",
@@ -320,6 +326,7 @@ Beauty            |  83226.04
     status: "Completed",
     featured: true,
     roles: ["data-engineer", "senior-data-engineer", "ai-data-engineer"],
+    expertise: ["data-engineering"],
     repo: "realtime-ecommerce-streaming-pipeline",
     dataNote: "Reference project on synthetic clickstream data. The numbers show what the pipeline produces. They are not business figures.",
     value: "Live revenue, product and cart abandonment numbers stay correct even when events arrive late, arrive twice or are broken. So a real time dashboard built on them can be trusted.",
@@ -382,6 +389,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "data-engineering",
     status: "Completed",
     roles: ["data-engineer", "senior-data-engineer", "analytics-engineer", "bi-engineer"],
+    expertise: ["data-engineering", "analytics-engineering"],
     repo: "modern-data-stack-airflow-dbt",
     dataNote: "Runs on the public NYC TLC yellow taxi trip records, which is real public data. These are local runs, not a benchmark.",
     value: "Every raw row is accounted for. It is either loaded or rejected with a reason, and any month can be reloaded without changing the others. This is what lets people trust the numbers built on top.",
@@ -435,6 +443,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "data-engineering",
     status: "Completed",
     roles: ["data-engineer", "senior-data-engineer", "bi-engineer", "analytics-engineer"],
+    expertise: ["data-engineering", "analytics-engineering"],
     repo: "SQL-Data-Warehouse-Project",
     dataNote: "Portfolio project on sample ERP and CRM CSV extracts.",
     value: "Sales data from two systems ends up in one documented model, so reports use a single version of the truth instead of separate extracts.",
@@ -475,6 +484,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     status: "Completed",
     featured: true,
     roles: ["senior-data-analyst", "data-analyst", "business-analyst", "analytics-engineer", "bi-engineer", "senior-data-engineer"],
+    expertise: ["bi-analytics", "analytics-engineering", "business-analytics"],
     repo: "sales-incentive-compensation-analytics",
     image: { src: "/images/projects/salescomp360-statement.webp", alt: "SalesComp360 rep incentive statement generated by the comp engine", width: 1200, height: 720 },
     dataNote: "Everything here is fictional. \"Veridia Diagnostics\" does not exist, and all the data comes from a synthetic generator.",
@@ -529,6 +539,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "analytics",
     status: "Completed",
     roles: ["data-analyst", "senior-data-analyst", "bi-engineer", "business-analyst"],
+    expertise: ["bi-analytics", "business-analytics"],
     tableau: { workbook: "StrategicBusinessPortfolioAnalysis-Superstore", sheet: "BCGMATRIX" },
     image: { src: "/images/tableau/strategic-portfolio-superstore.webp", alt: "BCG growth share matrix dashboard in Tableau", width: 999, height: 826 },
     dataNote: "Tableau Public dashboard built on the Superstore sample dataset.",
@@ -554,6 +565,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "analytics",
     status: "Completed",
     roles: ["data-analyst", "bi-engineer", "business-analyst", "senior-data-analyst"],
+    expertise: ["bi-analytics", "business-analytics"],
     tableau: { workbook: "EcommerceSalesDashboard-RamakrishnaChepuri", sheet: "Dashboard1" },
     image: { src: "/images/tableau/ecommerce-sales.webp", alt: "E-commerce sales dashboard in Tableau", width: 1599, height: 876 },
     dataNote: "Tableau Public portfolio dashboard.",
@@ -579,6 +591,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "analytics",
     status: "Completed",
     roles: ["data-analyst", "bi-engineer", "business-analyst"],
+    expertise: ["bi-analytics", "business-analytics"],
     tableau: { workbook: "Book1_17141825808670", sheet: "HRANALYTICS" },
     image: { src: "/images/tableau/hr-analytics.webp", alt: "HR analytics attrition dashboard in Tableau", width: 1579, height: 926 },
     dataNote: "Tableau Public portfolio dashboard.",
@@ -604,6 +617,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "analytics",
     status: "Completed",
     roles: ["data-analyst", "bi-engineer", "business-analyst"],
+    expertise: ["bi-analytics"],
     tableau: { workbook: "Covid-19inIndiaDashboardAnalysis_17142593161950", sheet: "Dashboard1" },
     image: { src: "/images/tableau/covid-19-india.webp", alt: "COVID-19 in India dashboard in Tableau", width: 1799, height: 1026 },
     dataNote: "Tableau Public dashboard on public COVID-19 data for India.",
@@ -629,6 +643,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "analytics",
     status: "Completed",
     roles: ["data-analyst", "senior-data-analyst", "business-analyst", "bi-engineer"],
+    expertise: ["bi-analytics", "business-analytics"],
     repo: "sql-data-analytics-project",
     dataNote: "Portfolio project on a SQL Server gold layer star schema (dim_customers, dim_products, fact_sales) with sample data.",
     value: "Analysis becomes a repeatable method that others can review, and it ends in customer and product reports that can be reused instead of one off queries.",
@@ -665,6 +680,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "product",
     status: "Proposed concept",
     roles: ["ai-product-manager", "business-analyst", "senior-data-analyst"],
+    expertise: ["ai-genai", "business-analytics"],
     dataNote: "A concept case study I wrote around my ChurnGuard AI prototype. It is not a shipped product, and I did not do it in a product manager role.",
     value: "It shows how a churn model could become a weekly routine that a customer success team adopts. The goal is saved revenue, measured against a holdout group.",
     overview: "If ChurnGuard AI were a product, what would a customer success team need to trust it and use it every week? This concept covers the problem, the users, the requirements, the roadmap and the metrics that would show its value.",
@@ -728,6 +744,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "product",
     status: "Proposed concept",
     roles: ["ai-product-manager", "business-analyst", "senior-data-analyst"],
+    expertise: ["business-analytics"],
     dataNote: "A concept case study I wrote around my SalesComp360 prototype. It is not a shipped product, and I did not do it in a product manager role.",
     value: "It shows how incentive compensation could earn the trust of reps, managers and finance together. The goals are fewer disputes and a faster close.",
     overview: "Incentive compensation has three groups of users with different needs. Reps want to understand their pay, managers want plans that motivate, and finance wants accurate costs that can be audited. This concept shapes SalesComp360 into a product that serves all three.",
@@ -789,6 +806,7 @@ errors_by_rule: invalid_event_time=23 invalid_event_type=19
     category: "product",
     status: "Proposed concept",
     roles: ["ai-product-manager", "ai-engineer", "business-analyst"],
+    expertise: ["ai-genai", "business-analytics"],
     dataNote: "An AI product concept built on my Text-to-SQL and RAG prototypes. It is not a shipped product, and I did not do it in a product manager role.",
     value: "It describes an assistant that cuts down repeat requests to analysts while keeping one definition for every metric.",
     overview: "Business users ask the same data questions every week and wait for analysts to answer. This concept describes an assistant that answers these questions from the warehouse and the team's documentation, and knows when to pass a question to a person.",

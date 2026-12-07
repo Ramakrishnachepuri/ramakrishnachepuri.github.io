@@ -194,13 +194,13 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ───────── BY ROLE ───────── */}
+      {/* ───────── BY EXPERTISE ───────── */}
       <section aria-labelledby="roles-title" className="container-x section-y">
         <SectionHeading
           id="roles-title"
-          kicker="Hiring for a specific role?"
-          title="Find the work that fits the role"
-          intro="Choose a role and you will see the projects that are most relevant to it."
+          kicker="Expertise"
+          title="Work across data, analytics and AI"
+          intro="Choose an area to see the projects I have built in it."
         />
         <div className="mt-8">
           <WorkExplorer projects={projects.map(toCard)} limit={6} compact />

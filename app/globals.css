@@ -233,3 +233,11 @@
 @utility section-y {
   @apply pt-14 md:pt-20;
 }
+
+/* Horizontal scroll rows on small screens (expertise filter) without a visible scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

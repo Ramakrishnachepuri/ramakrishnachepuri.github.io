@@ -1,4 +1,4 @@
-/** Roles a visitor can filter by. Projects reference these ids in `roles`. */
+/** Roles listed on each case study ("Relevant roles"). Projects reference these ids in `roles`. */
 export const roles = [
   { id: "data-analyst", label: "Data Analyst" },
   { id: "senior-data-analyst", label: "Senior Data Analyst" },
@@ -50,3 +50,17 @@ export const categories = [
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
+
+/**
+ * Areas of expertise used by the project filter ("Explore my expertise").
+ * A project can belong to more than one area: see `expertise` on each project.
+ */
+export const expertise = [
+  { id: "data-engineering", label: "Data Engineering" },
+  { id: "ai-genai", label: "AI & GenAI" },
+  { id: "bi-analytics", label: "BI & Analytics" },
+  { id: "analytics-engineering", label: "Analytics Engineering" },
+  { id: "business-analytics", label: "Business Analytics" },
+] as const;
+
+export type ExpertiseId = (typeof expertise)[number]["id"];

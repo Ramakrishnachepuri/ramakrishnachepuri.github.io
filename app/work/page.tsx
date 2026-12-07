@@ -9,7 +9,7 @@ import { categories } from "@/content/roles";
 
 export const metadata: Metadata = {
   title: "Selected Work",
-  description: "AI, analytics, data engineering and product projects by Ramakrishna Chepuri. Filter by area or by role.",
+  description: "AI, analytics, data engineering and product projects by Ramakrishna Chepuri. Explore them by area of expertise.",
   alternates: { canonical: "/work/" },
 };
 
@@ -18,7 +18,7 @@ export default function WorkPage() {
     <>
       <PageIntro
         title="Selected work"
-        intro="My projects are grouped into four areas: AI, analytics, data engineering and product. You can filter them by area or by the role you are hiring for. Each project says what data it uses and how far along it is."
+        intro="My projects are grouped into four areas: AI, analytics, data engineering and product. You can also explore them by area of expertise. Each project says what data it uses and how far along it is."
       />
       <section className="container-x pt-8 md:pt-10">
         <div className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -42,7 +42,7 @@ export default function WorkPage() {
         </ul>
       </section>
       <section className="container-x pt-12 md:pt-14">
-        <WorkExplorer projects={projects.map(toCard)} showTabs />
+        <WorkExplorer projects={projects.map(toCard)} />
       </section>
     </>
   );

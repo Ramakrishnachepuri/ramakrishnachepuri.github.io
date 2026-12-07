@@ -5,7 +5,7 @@ import { categories, roles } from "@/content/roles";
 import StatusBadge from "./StatusBadge";
 import ProjectCover from "./ProjectCover";
 
-export type CardProject = Pick<Project, "slug" | "title" | "tagline" | "category" | "status" | "roles" | "image" | "architecture" | "repo" | "tableau" | "value"> & { metric?: Project["results"][number] };
+export type CardProject = Pick<Project, "slug" | "title" | "tagline" | "category" | "status" | "roles" | "expertise" | "image" | "architecture" | "repo" | "tableau" | "value"> & { metric?: Project["results"][number] };
 
 export const toCard = (p: Project): CardProject => ({
   slug: p.slug,
@@ -14,6 +14,7 @@ export const toCard = (p: Project): CardProject => ({
   category: p.category,
   status: p.status,
   roles: p.roles,
+  expertise: p.expertise,
   image: p.image,
   architecture: p.architecture,
   value: p.value,
