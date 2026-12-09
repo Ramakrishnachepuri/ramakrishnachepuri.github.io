@@ -150,6 +150,19 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">{p.solution}</p>
       </Block>
 
+      {p.features?.length ? (
+        <Block label="What it does" id="features" n={num()}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {p.features.map((f) => (
+              <div key={f.title} className="rounded-[14px] border border-line bg-white p-5">
+                <p className="text-[15.5px] font-medium text-ink">{f.title}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
+
       {p.architecture ? (
         <Block label={concept ? "Product flow" : "Project architecture"} id="architecture" n={num()}>
           <ArchitectureDiagram diagram={p.architecture} title={p.title} />
@@ -164,6 +177,11 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
 
       {p.browserDemo === "medbridge" ? (
         <Block label="Try it in your browser" id="demo" n={num()}>
+          {p.demoNote ? (
+            <p className="mb-4 max-w-3xl border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-ink" data-testid="demo-version-note">
+              {p.demoNote}
+            </p>
+          ) : null}
           <p className="max-w-3xl text-[15px] leading-[1.6] text-ink md:text-[16px]">
             This is the MedBridge interface running on this page with synthetic data. Reading a PDF report (with pdf.js), finding the tests, flagging them against the report&apos;s own
             ranges, the data quality checks, the emergency and safety rules, the timeline and the doctor questions all run live in your browser. Medicine lookups call RxNav, openFDA and
@@ -230,7 +248,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </Block>
 
       {p.security?.length ? (
-        <Block label="Security design" id="security" n={num()}>
+        <Block label={p.securityLabel ?? "Security design"} id="security" n={num()}>
           <ul className="max-w-3xl space-y-3">
             {p.security.map((x) => (
               <li key={x} className="flex gap-3 text-[15px] leading-[1.6] text-ink">
@@ -297,6 +315,19 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             ))}
           </div>
         ) : null}
+        {p.testing?.length ? (
+          <div className="mt-8">
+            <p className="eyebrow text-muted">How it was tested</p>
+            <ul className="mt-3 max-w-3xl space-y-3">
+              {p.testing.map((t) => (
+                <li key={t} className="flex gap-3 text-[15px] leading-[1.6] text-ink">
+                  <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-accent" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {p.resultsNote ? <p className="mt-6 max-w-3xl text-[13.5px] leading-relaxed text-muted">{p.resultsNote}</p> : null}
         {p.concept ? (
           <div className="mt-8 overflow-x-auto rounded-[14px] border border-line bg-white">
@@ -327,6 +358,57 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
           </p>
         ) : null}
       </Block>
+
+      {p.bugsFixed?.length ? (
+        <Block label="Bugs found and fixed" id="bugs" n={num()}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {p.bugsFixed.map((b) => (
+              <div key={b.title} className="rounded-[14px] border border-line bg-white p-5">
+                <p className="text-[15.5px] font-medium text-ink">{b.title}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
+
+      {p.limitations?.length ? (
+        <Block label="Honest limitations" id="limitations" n={num()}>
+          <ul className="max-w-3xl space-y-3">
+            {p.limitations.map((x) => (
+              <li key={x} className="flex gap-3 text-[15px] leading-[1.6] text-ink">
+                <span aria-hidden className="mt-[11px] h-px w-3 shrink-0 bg-accent" />
+                {x}
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
+
+      {p.cost?.length ? (
+        <Block label="Running cost" id="cost" n={num()}>
+          <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
+            <table className="w-full min-w-[520px] text-left text-[14px]">
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="eyebrow px-5 py-3 font-normal text-muted">Service</th>
+                  <th scope="col" className="eyebrow px-5 py-3 font-normal text-muted">Plan</th>
+                  <th scope="col" className="eyebrow px-5 py-3 font-normal text-muted">Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.cost.map((c) => (
+                  <tr key={c.service} className="border-b border-line last:border-0">
+                    <td className="px-5 py-3 font-medium text-ink">{c.service}</td>
+                    <td className="px-5 py-3 text-muted">{c.plan}</td>
+                    <td className="px-5 py-3 tabular-nums text-ink">{c.cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Block>
+      ) : null}
 
       {p.roadmap?.length ? (
         <Block label="Product roadmap" id="roadmap" n={num()}>
