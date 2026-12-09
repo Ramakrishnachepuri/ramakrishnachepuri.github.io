@@ -6,6 +6,10 @@ import { useEffect, useState } from "react";
 import Monogram from "./Monogram";
 import { hero, nav, site } from "@/content/site";
 import { categories } from "@/content/roles";
+import { categoryInfo, resolveCategory } from "@/content/categories";
+
+/** Older category addresses and the category each one now shows. */
+const legacyCategory: Record<string, string> = { ai: "ai-genai", analytics: "bi-analytics", "data-engineering": "data-engineering" };
 
 const external = [
   { href: site.links.github, label: "GitHub" },
@@ -22,8 +26,10 @@ function labelFor(pathname: string): string {
   const p = pathname.replace(/\/$/, "") || "/";
   if (p === "/") return hero.label;
   if (p === "/work") return "Selected work";
+  if (p.startsWith("/work/category/")) return `Selected work · ${categoryInfo(resolveCategory(p.split("/")[3])).label}`;
   if (p.startsWith("/work/")) {
     const seg = p.split("/")[2];
+    if (legacyCategory[seg]) return `Selected work · ${categoryInfo(resolveCategory(legacyCategory[seg])).label}`;
     const cat = categories.find((c) => c.id === seg);
     return cat ? `Selected work · ${cat.label}` : "Selected work · Case study";
   }

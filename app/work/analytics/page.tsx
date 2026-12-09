@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import CategoryPage from "@/components/CategoryPage";
-import { categories } from "@/content/roles";
+import WorkIndex from "@/components/work/WorkIndex";
+import { categoryHref, categoryInfo } from "@/content/categories";
 
-const cat = categories.find((c) => c.id === "analytics")!;
+/** Older address kept so existing links keep working. It shows the same list as /work/category/bi-analytics/. */
+const info = categoryInfo("bi-analytics");
 
 export const metadata: Metadata = {
-  title: "Analytics",
-  description: cat.intro,
-  alternates: { canonical: "/work/analytics/" },
+  title: info.heading,
+  description: info.description,
+  alternates: { canonical: categoryHref("bi-analytics") },
 };
 
 export default function Page() {
-  return <CategoryPage id="analytics" />;
+  return <WorkIndex active="bi-analytics" />;
 }

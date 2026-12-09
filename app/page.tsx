@@ -9,6 +9,9 @@ import Contact from "@/components/Contact";
 import { education, hero, site } from "@/content/site";
 import { experience, industries } from "@/content/experience";
 import { categories } from "@/content/roles";
+import { categoryHref } from "@/content/categories";
+import { Suspense } from "react";
+import CategoryQueryRedirect from "@/components/work/CategoryQueryRedirect";
 import { featuredProjects, projects } from "@/content/projects";
 import { totalTableauViews } from "@/lib/data";
 
@@ -22,6 +25,10 @@ export default function Home() {
 
   return (
     <>
+      {/* Older /?area=<id> links open the matching category page. */}
+      <Suspense fallback={null}>
+        <CategoryQueryRedirect fallback="/" />
+      </Suspense>
       {/* ───────── HERO ───────── */}
       <section aria-labelledby="hero-title" className="container-x pt-6 md:pt-10">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-10">
@@ -98,7 +105,7 @@ export default function Home() {
             <p className="eyebrow text-muted">AI work</p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink">
               I have built a Text-to-SQL agent, a document Q&amp;A system that shows its sources, and a churn model with an AI assistant that suggests the next step.{" "}
-              <Link href="/work/ai/" className="link-underline text-accent">
+              <Link href={categoryHref("ai-genai")} className="link-underline text-accent">
                 AI projects
               </Link>
             </p>
@@ -207,7 +214,7 @@ export default function Home() {
           intro="Choose an area to see the projects I have built in it."
         />
         <div className="mt-8">
-          <WorkExplorer projects={projects.map(toCard)} limit={6} compact />
+          <WorkExplorer limit={6} compact />
         </div>
         <p className="mt-10">
           <Link href="/work/" className="btn-ghost">

@@ -31,10 +31,11 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint and typecheck
+      - name: Lint, typecheck and catalog checks
         run: |
           npm run lint
           npm run typecheck
+          npm run test:unit
 
       - name: Build static site (syncs GitHub + Tableau metadata first)
         run: npm run build

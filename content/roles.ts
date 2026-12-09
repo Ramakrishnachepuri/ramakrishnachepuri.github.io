@@ -52,16 +52,5 @@ export const categories = [
 
 export type CategoryId = (typeof categories)[number]["id"];
 
-/**
- * Areas of expertise used by the project filter ("Explore my expertise").
- * A project can belong to more than one area: see `expertise` on each project.
- */
-export const expertise = [
-  { id: "data-engineering", label: "Data Engineering" },
-  { id: "ai-genai", label: "AI & GenAI" },
-  { id: "bi-analytics", label: "BI & Analytics" },
-  { id: "analytics-engineering", label: "Analytics Engineering" },
-  { id: "business-analytics", label: "Business Analytics" },
-] as const;
-
-export type ExpertiseId = (typeof expertise)[number]["id"];
+/** Project categories now live in content/categories.ts (re-exported here so older imports keep working). */
+export { expertise, type ExpertiseId } from "./categories";

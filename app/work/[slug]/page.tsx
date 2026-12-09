@@ -9,7 +9,8 @@ import ProjectCard, { toCard } from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import StatusBadge from "@/components/StatusBadge";
 import TableauEmbed from "@/components/TableauEmbed";
-import { getProject, projects, tableauViewUrl } from "@/content/projects";
+import { getProject, primaryCategory, projects, tableauViewUrl } from "@/content/projects";
+import { categoryHref, categoryInfo } from "@/content/categories";
 import { categories, roles } from "@/content/roles";
 import { formatMonthYear, repoMeta, tableauViews } from "@/lib/data";
 
@@ -75,8 +76,12 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
     <article>
       {/* Hero */}
       <header className="container-x pt-6 md:pt-10">
-        <Link href={`/work/${p.category}/`} className="link-underline tabular-nums text-[13px] text-muted">
-          ← {cat.title}
+        <Link
+          href={concept ? "/work/product/" : categoryHref(primaryCategory(p))}
+          className="link-underline tabular-nums text-[13px] text-muted"
+          data-testid="case-study-back"
+        >
+          ← {concept ? cat.title : categoryInfo(primaryCategory(p)).label}
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <StatusBadge status={p.status} />

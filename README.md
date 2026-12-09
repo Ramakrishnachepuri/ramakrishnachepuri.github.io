@@ -17,6 +17,8 @@ npm run build        # syncs GitHub/Tableau metadata, then exports the static si
 npm run lint         # ESLint
 npm run typecheck    # TypeScript
 npm run check:links  # verifies every internal link and asset in out/ resolves
+npm run test:unit    # catalog checks (every project has a category, every category has a project)
+npm run test:e2e     # Playwright: filters, URLs, back/forward and demos on desktop and mobile (needs out/)
 ```
 
 ## Deploying (first time)
@@ -40,7 +42,8 @@ Everything you will want to edit is plain TypeScript data in `content/` — no c
 | `content/site.ts` | Name, contact email (`CONTACT_EMAIL` — the only place it is set), social links, hero text, nav, education, the "Open to new opportunities" toggle |
 | `content/experience.ts` | The Experience timeline (companies, role label, dates, industry, focus areas, description) |
 | `content/projects.ts` | Every project and case study (cards, filters, case-study pages, architecture diagrams) |
-| `content/roles.ts` | The 10 target roles used by the role filter, and the 4 work categories |
+| `content/categories.ts` | The project categories used by every filter and count (see `docs/CATALOG.md`) |
+| `content/roles.ts` | The roles listed on each case study, and the original work groupings (used for card labels and `/work/product/`) |
 | `content/story.ts` | My Story title, intro, the five step journey strip and How I work |
 | `content/playground.ts` | Playground notes, the payout curve used by the interactive demo |
 | `data/github-repos.json` | Auto-generated GitHub metadata (do not edit by hand) |
@@ -56,7 +59,8 @@ Reorder the array so the most recent role is first.
 ### Add a project
 
 1. Copy an existing entry in `content/projects.ts` and give it a unique `slug` (this becomes `/work/<slug>/`).
-2. Set `category` (`analytics` · `data-engineering` · `ai` · `product`), `status`
+2. Set `expertise` to every category it belongs to, main one first (see `docs/CATALOG.md`).
+   Also set `category` (`analytics` · `data-engineering` · `ai` · `product`), `status`
    (`Completed` · `Ongoing experiment` · `Proposed concept`) and the `roles` it is relevant to (ids from `content/roles.ts`).
 3. If it has a public repo, set `repo: "<repo-name>"` — stars, language and last-updated are filled in by the
    build-time GitHub sync. Its README description is never shown verbatim; your own `overview` / `tagline` are the manual override.
@@ -93,7 +97,7 @@ In GitHub Actions it uses the built-in `GITHUB_TOKEN` to avoid rate limits; no s
 ## Project structure
 
 ```
-app/                 routes (home, work, work/[slug], work/<category>, experience, playground, story)
+app/                 routes (home, work, work/[slug], work/category/[category], experience, playground, story)
 components/          UI components (header, cards, diagrams, Tableau embed, timeline, interactive demos)
 content/             all editable content
 data/                synced metadata (generated)
