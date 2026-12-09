@@ -10,6 +10,8 @@ to GitHub Pages by GitHub Actions. No backend, no API keys, no paid services.
 
 ## Quick start
 
+Requires **Node.js 22.13 or newer** (pdfjs-dist 6 needs it; CI uses Node 22).
+
 ```bash
 npm install
 npm run dev          # http://localhost:3000
@@ -20,6 +22,14 @@ npm run check:links  # verifies every internal link and asset in out/ resolves
 npm run test:unit    # catalog checks (every project has a category, every category has a project)
 npm run test:e2e     # Playwright: filters, URLs, back/forward and demos on desktop and mobile (needs out/)
 ```
+
+## Dependencies
+
+Main pinned versions (security update, 2026-12-09): `next` 15.5.29 and `eslint-config-next` 15.5.29
+(latest patched 15.5 backport), `pdfjs-dist` 6.5.438 (MedBridge demo reads PDFs in the browser; its worker
+`public/demo/medbridge/pdf.worker.min.mjs` is copied from `node_modules/pdfjs-dist/build/` and must be the
+same version, so re-copy it whenever pdfjs-dist changes), `postcss` 8.5.34 and `sharp` 0.35.6 (forced for
+Next's own copies through `overrides` in `package.json`). `npm audit` reports 0 vulnerabilities.
 
 ## Deploying (first time)
 

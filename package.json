@@ -17,8 +17,8 @@
     "test": "npm run test:unit && npm run test:e2e"
   },
   "dependencies": {
-    "next": "^15.5.7",
-    "pdfjs-dist": "5.7.284",
+    "next": "15.5.29",
+    "pdfjs-dist": "6.5.438",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -30,10 +30,14 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.7",
+    "eslint-config-next": "15.5.29",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "postcss": "$postcss",
+    "sharp": "^0.35.6"
   }
 }
