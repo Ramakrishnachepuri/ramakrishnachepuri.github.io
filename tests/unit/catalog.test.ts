@@ -54,3 +54,32 @@ test("routing helpers fall back to All Projects for unknown values", () => {
 test("MedBridge AI is in AI & GenAI", () => {
   assert.ok(projectsInCategory("ai-genai").some((p) => p.slug === "medbridge-ai"));
 });
+
+test("a project appears at most once in each category", () => {
+  for (const o of categoryOptions) {
+    const slugs = projectsInCategory(o.id).map((p) => p.slug);
+    assert.equal(new Set(slugs).size, slugs.length, `${o.id} lists a project twice`);
+  }
+});
+
+test("tags the owner chose are present", () => {
+  const tags = (slug: string) => projects.find((p) => p.slug === slug)!.expertise as readonly string[];
+  const has = (slug: string, wanted: string[]) => {
+    for (const w of wanted) assert.ok(tags(slug).includes(w), `${slug} should be in ${w}`);
+  };
+  has("salescomp360", ["data-engineering", "ai-genai", "business-analytics"]);
+  assert.equal(primaryCategory(projects.find((p) => p.slug === "salescomp360")!), "business-analytics");
+  has("sql-data-warehouse", ["data-engineering", "bi-analytics"]);
+  has("churnguard-ai", ["ai-genai", "business-analytics", "data-engineering"]);
+});
+
+test("the tagging table in docs/CATALOG.md matches the catalog", async () => {
+  const { readFileSync } = await import("node:fs");
+  const doc = readFileSync(new URL("../../docs/CATALOG.md", import.meta.url), "utf8");
+  for (const p of projects) {
+    const row = doc.split("\n").find((l) => l.startsWith(`| \`${p.slug}\` |`));
+    assert.ok(row, `docs/CATALOG.md has no row for ${p.slug}`);
+    const cell = row!.split("|")[3].trim();
+    assert.equal(cell, p.expertise.map((e) => `\`${e}\``).join(", "), `docs/CATALOG.md tags for ${p.slug} are out of date`);
+  }
+});
